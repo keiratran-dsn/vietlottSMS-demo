@@ -20,16 +20,37 @@ body{font-family:var(--font);color:var(--txt);background:#e6e6ea;display:flex;al
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 img{display:block;user-select:none;-webkit-user-drag:none}
 
-/* ---------- phone shell ---------- */
-.phone{position:relative;width:375px;height:min(812px,100vh);background:var(--bg);border-radius:40px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.18),0 0 0 10px #111,0 0 0 11px #333}
-@media (max-width:480px){body{display:block;background:var(--bg)}.phone{width:100%;height:100vh;height:100dvh;border-radius:0;box-shadow:none}}
+/* ---------- iPhone mockup ---------- */
+body{background:radial-gradient(1200px 800px at 50% 20%,#f6f6f8 0%,#dcdce2 60%,#cfd0d6 100%)}
+.stage{transform-origin:center center}
+.device{position:relative;padding:13px;border-radius:64px;background:#0d0d0f;
+  box-shadow:0 0 0 1.5px #b9bcc2,0 0 0 4px #7d8087,0 0 0 5.5px #3b3d42,0 50px 90px -20px rgba(20,20,30,.45),0 30px 60px -30px rgba(20,20,30,.5)}
+.device:after{content:"";position:absolute;inset:3px;border-radius:61px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);pointer-events:none}
+.btn{position:absolute;width:5px;border-radius:2px;background:linear-gradient(90deg,#5d6066,#a7aab0 45%,#6b6e74)}
+.btn.l{left:-9px}.btn.r{right:-9px}
+.b-act{top:150px;height:34px}.b-vu{top:218px;height:62px}.b-vd{top:296px;height:62px}.b-pw{top:248px;height:98px}
+.island{position:absolute;left:50%;top:11px;width:122px;height:36px;margin-left:-61px;border-radius:20px;background:#000;z-index:60;pointer-events:none}
+.island:after{content:"";position:absolute;right:14px;top:12px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#2b3a55 0 25%,#0b0d12 60%)}
+.home-ind{position:absolute;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#111;z-index:60;pointer-events:none}
+.caption{margin-top:28px;text-align:center;font-size:13px;color:#6b6c72;letter-spacing:.2px}
+.caption b{color:#222;font-weight:600}
+
+/* ---------- phone screen ---------- */
+.phone{position:relative;width:375px;height:812px;background:var(--bg);border-radius:51px;overflow:hidden;isolation:isolate}
+@media (max-width:480px){
+  body{display:block;background:var(--bg)}
+  .stage{transform:none!important}
+  .device{padding:0;border-radius:0;background:none;box-shadow:none}
+  .device:after,.btn,.island,.home-ind,.caption{display:none}
+  .phone{width:100%;height:100vh;height:100dvh;border-radius:0}
+}
 .scroller{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;overscroll-behavior:contain}
 .scroller::-webkit-scrollbar{display:none}
 
 /* ---------- fixed top ---------- */
-.topbar{position:absolute;left:0;right:0;top:0;height:84px;z-index:20;transition:background .25s,box-shadow .25s}
+.topbar{position:absolute;left:0;right:0;top:0;height:90px;z-index:20;transition:background .25s,box-shadow .25s}
 .topbar.solid{background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--bd)}
-.status{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 22px 0 30px;font-weight:600;font-size:15px}
+.status{height:50px;display:flex;align-items:center;justify-content:space-between;padding:4px 28px 0 36px;font-weight:600;font-size:15px}
 .status .r{display:flex;gap:5px;align-items:center}
 .nav{height:40px;position:relative;display:flex;align-items:center;padding:0 12px}
 .nav .back{width:40px;height:40px;display:grid;place-items:center;border-radius:50%}
@@ -183,7 +204,11 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 </style>
 </head>
 <body>
+<div class="stage" id="stage">
+<div class="device">
+  <i class="btn l b-act"></i><i class="btn l b-vu"></i><i class="btn l b-vd"></i><i class="btn r b-pw"></i>
 <div class="phone" id="phone">
+  <div class="island"></div><div class="home-ind"></div>
   <div class="scroller" id="scroller">
     <header class="hero">
       <div class="hero-bg"></div>
@@ -343,6 +368,9 @@ img{display:block;user-select:none;-webkit-user-drag:none}
   </div>
   <div class="toast" id="toast"></div>
 </div>
+</div>
+<p class="caption"><b>Vietlott SMS</b> · Home prototype</p>
+</div>
 
 <script>
 (() => {
@@ -417,6 +445,9 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 
   sc.addEventListener('scroll', () => { const y = sc.scrollTop; bar.classList.toggle('solid', y > 24);
     if (y > sc.clientHeight && g.classList.contains('show') && !g.classList.contains('mini')) { clearTimeout(collapseT); g.classList.add('mini'); } }, { passive: true });
+
+  /* scale mockup to fit the window */
+  const stage = $('#stage'); const fit = () => { if (innerWidth <= 480) { stage.style.transform = ''; return; } const k = Math.min(1, (innerHeight - 40) / 900, (innerWidth - 40) / 420); stage.style.transform = k < 1 ? `scale(${k})` : ''; }; fit(); addEventListener('resize', fit);
 
   /* live clock in status bar */
   const ck = $('#clock'); const tick = () => { const d = new Date(); ck.textContent = d.getHours() + ':' + pad(d.getMinutes()); }; tick(); setInterval(tick, 15000);
