@@ -4,7 +4,7 @@ Prototype HTML/CSS/JS tĩnh của màn **SCR-01 Home Vietlott (phương án E)**
 
 Animation có trong bản này:
 - Bóng số 68, 8, 25 bay nhẹ, cúp nhấp nhô; tiêu đề vào màn theo nhịp.
-- Đếm ngược từng chữ số có hiệu ứng lật; dấu ":" nhấp nháy; jackpot đếm lên khi vào màn và tăng dần.
+- Đếm ngược từng chữ số có hiệu ứng lật; dấu ":" nhấp nháy; jackpot hiện ngay giá trị và tăng dần.
 - Carousel vé jackpot tự trượt, chấm vị trí co giãn, kéo tay thì dừng tự trượt.
 - Bingo18 hết giờ thì quay số mới (bóng lăn rồi bật ra), tăng mã kỳ.
 - Tag "Quay hôm nay" có vệt sáng, tag HOT lắc nhẹ, phản hồi khi chạm, các khối hiện dần khi cuộn.

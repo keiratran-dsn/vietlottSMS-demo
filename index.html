@@ -206,7 +206,7 @@ img{display:block;user-select:none;-webkit-user-drag:none}
               <img class="logo" src="assets/logo-mega.png" alt="Mega 6/45">
               <div>
                 <div class="lbl">Săn Jackpot trị giá</div>
-                <div class="amount" data-value="16938370500">0đ</div>
+                <div class="amount" data-value="16938370500">16.938.370.500đ</div>
                 <div class="cd-row">Quay sau <div class="timer"></div></div>
               </div>
             </div>
@@ -225,7 +225,7 @@ img{display:block;user-select:none;-webkit-user-drag:none}
               <img class="logo" src="assets/logo-power.png" alt="Power 6/55">
               <div>
                 <div class="lbl">Săn Jackpot 1 trị giá</div>
-                <div class="amount" data-value="83298557600">0đ</div>
+                <div class="amount" data-value="83298557600">83.298.557.600đ</div>
                 <div class="cd-row">Quay sau <div class="timer"></div></div>
               </div>
             </div>
@@ -243,7 +243,7 @@ img{display:block;user-select:none;-webkit-user-drag:none}
               <img class="logo" src="assets/logo-max3d.png" alt="Max 3D">
               <div>
                 <div class="lbl">Giải đặc biệt lên tới</div>
-                <div class="amount" data-value="1000000000">0đ</div>
+                <div class="amount" data-value="1000000000">1.000.000.000đ</div>
                 <div class="cd-row">Quay sau <div class="timer"></div></div>
               </div>
             </div>
@@ -355,12 +355,8 @@ img{display:block;user-select:none;-webkit-user-drag:none}
   const say = m => { toast.textContent = m; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 1600); };
   $$('[data-toast]').forEach(el => el.addEventListener('click', e => { e.stopPropagation(); say(el.dataset.toast + ' (prototype)'); }));
 
-  /* jackpot count-up, then slow growth */
+  /* jackpot: show value right away, grow slowly over time */
   const amounts = $$('.amount');
-  const countUp = (el, to, ms) => { const from = to * 0.92, t0 = performance.now();
-    const step = t => { const p = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - p, 3); el.textContent = fmt(from + (to - from) * e); if (p < 1) requestAnimationFrame(step); };
-    RM ? (el.textContent = fmt(to)) : requestAnimationFrame(step); };
-  amounts.forEach((el, i) => setTimeout(() => countUp(el, +el.dataset.value, 1400), 350 + i * 120));
   setInterval(() => { const el = amounts[0]; const v = +el.dataset.value + 10000 * (1 + Math.floor(Math.random() * 5)) * 10; el.dataset.value = v; el.textContent = fmt(v); if (!RM) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); } }, 6000);
 
   /* flip-digit countdown */
