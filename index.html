@@ -36,15 +36,15 @@ body{background:radial-gradient(1200px 800px at 50% 20%,#f6f6f8 0%,#dcdce2 60%,#
 .caption b{color:#222;font-weight:600}
 
 /* ---------- phone screen ---------- */
-.phone{position:relative;width:375px;height:812px;background:var(--bg);border-radius:51px;overflow:hidden;isolation:isolate}
-html,body{overflow:hidden;height:100%;height:100dvh}
+.phone{position:relative;width:375px;height:812px;background:var(--bg);border-radius:51px;overflow:hidden;isolation:isolate;clip-path:inset(0 round 51px);-webkit-mask-image:-webkit-radial-gradient(white,black);transform:translateZ(0)}
+html,body{overflow:hidden;height:100%;height:100dvh;overscroll-behavior:none}
 .caption a{color:var(--red);font-weight:600;text-decoration:none;margin-left:8px}
 /* full-screen mode (no mockup), toggled from the caption link */
 body.bare{display:block;background:var(--bg)}
 body.bare .stage{transform:none!important}
 body.bare .device{padding:0;border-radius:0;background:none;box-shadow:none}
 body.bare .device:after,body.bare .btn,body.bare .island,body.bare .home-ind{display:none}
-body.bare .phone{width:100vw;height:100vh;height:100dvh;border-radius:0}
+body.bare .phone{width:100vw;height:100vh;height:100dvh;border-radius:0;clip-path:none;-webkit-mask-image:none}
 body.bare .caption{position:fixed;left:50%;bottom:6px;transform:translateX(-50%);margin:0;z-index:99;background:rgba(255,255,255,.85);padding:4px 10px;border-radius:20px;font-size:11px}
 body.bare .caption{font-size:0;white-space:nowrap}body.bare .caption b{display:none}body.bare .caption a{font-size:11px;margin:0}
 .scroller{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;overscroll-behavior:contain}
