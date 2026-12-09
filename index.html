@@ -37,12 +37,16 @@ body{background:radial-gradient(1200px 800px at 50% 20%,#f6f6f8 0%,#dcdce2 60%,#
 
 /* ---------- phone screen ---------- */
 .phone{position:relative;width:375px;height:812px;background:var(--bg);border-radius:51px;overflow:hidden;isolation:isolate}
-@media (max-width:480px){
-  body{display:block;background:var(--bg)}
-  .stage{transform:none!important}
-  .device{padding:0;border-radius:0;background:none;box-shadow:none}
-  .device:after,.btn,.island,.home-ind,.caption{display:none}
-  .phone{width:100%;height:100vh;height:100dvh;border-radius:0}
+html,body{overflow:hidden;height:100%;height:100dvh}
+.caption a{color:var(--red);font-weight:600;text-decoration:none;margin-left:8px}
+/* full-screen mode (no mockup), toggled from the caption link */
+body.bare{display:block;background:var(--bg)}
+body.bare .stage{transform:none!important}
+body.bare .device{padding:0;border-radius:0;background:none;box-shadow:none}
+body.bare .device:after,body.bare .btn,body.bare .island,body.bare .home-ind{display:none}
+body.bare .phone{width:100vw;height:100vh;height:100dvh;border-radius:0}
+body.bare .caption{position:fixed;left:50%;bottom:6px;transform:translateX(-50%);margin:0;z-index:99;background:rgba(255,255,255,.85);padding:4px 10px;border-radius:20px;font-size:11px}
+body.bare .caption{font-size:0;white-space:nowrap}body.bare .caption b{display:none}body.bare .caption a{font-size:11px;margin:0}
 }
 .scroller{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;overscroll-behavior:contain}
 .scroller::-webkit-scrollbar{display:none}
@@ -369,7 +373,7 @@ body{background:radial-gradient(1200px 800px at 50% 20%,#f6f6f8 0%,#dcdce2 60%,#
   <div class="toast" id="toast"></div>
 </div>
 </div>
-<p class="caption"><b>Vietlott SMS</b> · Home prototype</p>
+<p class="caption"><b>Vietlott SMS</b> · Home prototype<a href="#" id="modeBtn">Xem toàn màn hình</a></p>
 </div>
 
 <script>
@@ -446,8 +450,14 @@ body{background:radial-gradient(1200px 800px at 50% 20%,#f6f6f8 0%,#dcdce2 60%,#
   sc.addEventListener('scroll', () => { const y = sc.scrollTop; bar.classList.toggle('solid', y > 24);
     if (y > sc.clientHeight && g.classList.contains('show') && !g.classList.contains('mini')) { clearTimeout(collapseT); g.classList.add('mini'); } }, { passive: true });
 
-  /* scale mockup to fit the window */
-  const stage = $('#stage'); const fit = () => { if (innerWidth <= 480) { stage.style.transform = ''; return; } const k = Math.min(1, (innerHeight - 40) / 900, (innerWidth - 40) / 420); stage.style.transform = k < 1 ? `scale(${k})` : ''; }; fit(); addEventListener('resize', fit);
+  /* scale mockup to fit the window (phone + desktop); caption link toggles full-screen */
+  const stage = $('#stage'), modeBtn = $('#modeBtn');
+  const fit = () => { if (document.body.classList.contains('bare')) { stage.style.transform = ''; return; }
+    const k = Math.min(1, (innerHeight - 16) / 904, (innerWidth - 16) / 425); stage.style.transform = k < 1 ? `scale(${k})` : ''; };
+  const setMode = bare => { document.body.classList.toggle('bare', bare); modeBtn.textContent = bare ? 'Xem trong khung iPhone' : 'Xem toàn màn hình'; fit(); };
+  modeBtn.addEventListener('click', e => { e.preventDefault(); setMode(!document.body.classList.contains('bare')); });
+  setMode(new URLSearchParams(location.search).has('full'));
+  addEventListener('resize', fit);
 
   /* live clock in status bar */
   const ck = $('#clock'); const tick = () => { const d = new Date(); ck.textContent = d.getHours() + ':' + pad(d.getMinutes()); }; tick(); setInterval(tick, 15000);
