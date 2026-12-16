@@ -62,16 +62,8 @@ body.bare .caption{font-size:0;white-space:nowrap}body.bare .caption b{display:n
 
 /* ---------- header ---------- */
 .hero{position:relative;height:211px}
-.hero-img{position:absolute;left:0;top:0;width:375px;height:247px;background:url(assets/header-bg.jpg) 0 0/375px 247px no-repeat;pointer-events:none;overflow:hidden}
+.hero-img{position:absolute;left:0;top:0;width:375px;height:247px;background:url(assets/header-bg.jpg) 0 0/375px 247px no-repeat;pointer-events:none}
 .band{position:absolute;left:0;top:176px;width:375px;height:144px;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,#fff 49.5%,rgba(255,255,255,0) 100%);pointer-events:none}
-.hero-img .glow{position:absolute;left:256px;top:123px;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle,rgba(255,236,180,.55) 0%,rgba(255,236,180,0) 70%);mix-blend-mode:screen;animation:glow 3.2s ease-in-out infinite}
-.hero-img .spark{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;background:radial-gradient(circle,#fff 0 18%,rgba(255,255,255,0) 60%);animation:twinkle 2.6s ease-in-out infinite}
-.hero-img .spark:before,.hero-img .spark:after{content:"";position:absolute;left:50%;top:0;width:1.5px;height:100%;margin-left:-.75px;border-radius:2px;background:linear-gradient(transparent,#fff,transparent)}
-.hero-img .spark:after{transform:rotate(90deg)}
-.s1{left:298px;top:116px}.s2{left:252px;top:125px;animation-delay:.9s!important}.s3{left:229px;top:160px;animation-delay:1.6s!important}.s4{left:362px;top:126px;width:8px!important;height:8px!important;animation-delay:2.1s!important}
-.hero-img .glint{position:absolute;width:20px;height:12px;border-radius:50%;overflow:hidden}
-.hero-img .glint:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.9) 50%,transparent 70%);transform:translateX(-120%);animation:shine 3.4s ease-in-out infinite}
-.g1{left:232px;top:136px;transform:rotate(-18deg)}.g2{left:344px;top:140px;transform:rotate(18deg)}.g2:after{animation-delay:1.7s!important}
 .brand{position:absolute;left:16px;top:116px;z-index:2;color:#fff}
 .brand h2{font-size:22px;line-height:26px;font-weight:700}
 .brand p{margin-top:6px;font-size:14px;line-height:18px;font-weight:500}
@@ -85,7 +77,7 @@ body.bare .caption{font-size:0;white-space:nowrap}body.bare .caption b{display:n
 .kymeta{display:flex;align-items:center;gap:8px;font-size:12px;line-height:14px;color:var(--sub)}
 .kymeta b{font-weight:500}.kymeta i{width:1px;height:12px;background:var(--bd)}
 .t-body{display:flex;align-items:center;gap:12px;margin-top:12px}
-.t-body .logo{width:72px;height:48px;object-fit:contain;mix-blend-mode:multiply}
+.t-body .logo{width:72px;height:48px;object-fit:contain}
 .t-body .lbl{font-size:14px;line-height:18px}
 .amount{font-size:24px;line-height:28px;font-weight:700;color:var(--red);font-variant-numeric:tabular-nums;margin-top:4px;white-space:nowrap}
 .cd-row{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:12px;color:var(--sub)}
@@ -115,7 +107,7 @@ body.bare .caption{font-size:0;white-space:nowrap}body.bare .caption b{display:n
 .mcard:active{transform:scale(.97)}
 .mcard.lotto{border:.65px solid transparent;background:linear-gradient(121deg,rgba(255,255,255,.98) 0%,rgba(247,252,249,.9) 51%,rgba(213,240,221,.86) 100%) padding-box,linear-gradient(#f4fafa,#f4fafa) padding-box,linear-gradient(121deg,rgba(131,219,162,.93) 0%,rgba(87,184,120,.72) 50%,rgba(36,134,75,.9) 100%) border-box,linear-gradient(#59b16f,#59b16f) border-box}
 .mcard.bingo{border:.65px solid transparent;background:linear-gradient(121deg,rgba(255,254,251,.98) 0%,rgba(255,249,237,.88) 50%,rgba(255,237,187,.88) 100%) padding-box,linear-gradient(#fff8ec,#fff8ec) padding-box,linear-gradient(121deg,rgba(255,213,103,.94) 0%,rgba(245,185,39,.76) 50%,rgba(212,151,16,.92) 100%) border-box,linear-gradient(#f2b71d,#f2b71d) border-box}
-.mcard .logo{width:48px;height:32px;object-fit:contain;mix-blend-mode:multiply}
+.mcard .logo{width:48px;height:32px;object-fit:contain}
 .mcard .desc,.mcard .ky{font-size:12px;line-height:14px;color:var(--sub)}
 .mcard .val{font-size:18px;line-height:22px;font-weight:700;color:var(--succ);font-variant-numeric:tabular-nums}
 .mcard .next{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--sub)}
@@ -133,7 +125,7 @@ body.bare .caption{font-size:0;white-space:nowrap}body.bare .caption b{display:n
 .games{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px;row-gap:12px}
 .game{position:relative;height:56px;display:grid;place-items:center;border-radius:12px;transition:transform .15s,background .15s}
 .game:active{transform:scale(.94);background:var(--bg)}
-.game img{max-width:92px;max-height:44px;object-fit:contain;mix-blend-mode:multiply}
+.game img{width:72px;height:48px;object-fit:contain}
 .hot{position:absolute;top:-4px;right:6px;background:var(--red);color:#fff;font-size:10px;font-weight:700;line-height:12px;padding:3px 7px;border-radius:100px 100px 100px 0;animation:wiggle 4s 2s ease-in-out infinite;transform-origin:0 100%}
 .utils{display:grid;grid-template-columns:repeat(3,1fr);margin-top:16px;row-gap:16px}
 .util{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;line-height:14px;text-align:center}
@@ -205,8 +197,6 @@ body.bare .caption{font-size:0;white-space:nowrap}body.bare .caption b{display:n
 @keyframes floatC{0%,100%{transform:translate(0,0)}50%{transform:translate(1px,-6px)}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @keyframes enter{to{opacity:1;transform:none}}
-@keyframes twinkle{0%,100%{opacity:0;transform:scale(.4)}45%{opacity:1;transform:scale(1.1) rotate(20deg)}70%{opacity:.6;transform:scale(.8)}}
-@keyframes glow{0%,100%{opacity:.35;transform:scale(.9)}50%{opacity:1;transform:scale(1.15)}}
 @keyframes blink{50%{opacity:.25}}
 @keyframes shine{0%{transform:translateX(-120%)}35%,100%{transform:translateX(120%)}}
 @keyframes wiggle{0%,90%,100%{transform:rotate(0)}93%{transform:rotate(-10deg)}96%{transform:rotate(8deg)}}
@@ -231,15 +221,11 @@ body.bare .caption{font-size:0;white-space:nowrap}body.bare .caption b{display:n
   <div class="island"></div><div class="home-ind"></div>
   <div class="scroller" id="scroller">
     <header class="hero">
-      <div class="hero-img" aria-hidden="true">
-        <i class="glow"></i>
-        <i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i><i class="spark s4"></i>
-        <i class="glint g1"></i><i class="glint g2"></i>
-      </div>
+      <div class="hero-img" aria-hidden="true"></div>
       <div class="band" aria-hidden="true"></div>
       <div class="brand">
-        <h2 class="enter" style="animation-delay:.05s">Mua vé chính thống</h2>
-        <p class="enter" style="animation-delay:.14s">Minh bạch - Không mất phí</p>
+        <h2>Mua vé chính thống</h2>
+        <p>Minh bạch - Không mất phí</p>
       </div>
     </header>
 
