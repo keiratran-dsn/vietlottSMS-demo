@@ -77,7 +77,7 @@ body.bare .caption{font-size:0;white-space:nowrap}body.bare .caption b{display:n
 .brand p{margin-top:6px;font-size:14px;line-height:18px;font-weight:500}
 
 /* ---------- jackpot carousel ---------- */
-.carousel{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px 14px;scrollbar-width:none;scroll-padding:16px}
+.carousel{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px 11px;scrollbar-width:none;scroll-padding:16px}
 .carousel::-webkit-scrollbar{display:none}
 .ticket{flex:0 0 327px;scroll-snap-align:start;position:relative;background:#fff;border:1px solid var(--or20);border-radius:16px;box-shadow:0 4px 16px rgba(244,117,39,.10);transition:transform .15s}
 .ticket:active{transform:scale(.985)}
@@ -105,7 +105,7 @@ body.bare .caption{font-size:0;white-space:nowrap}body.bare .caption b{display:n
 .ticket:hover .play svg,.play:active svg{transform:translateX(3px)}
 .tag-today{position:absolute;right:-1px;top:-1px;background:var(--red);color:#fff;font-size:10px;line-height:12px;font-weight:700;padding:4px 10px;border-radius:0 16px 0 12px;overflow:hidden}
 .tag-today:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:shine 3.2s 1.6s ease-in-out infinite}
-.dots{display:flex;justify-content:center;gap:4px;margin:2px 0 14px}
+.dots{display:flex;justify-content:center;gap:4px;margin:0 0 32px}
 .dots i{height:4px;width:4px;border-radius:4px;background:#d6d6d6;transition:width .3s var(--out),background .3s}
 .dots i.on{width:16px;background:var(--red)}
 
@@ -128,14 +128,14 @@ body.bare .caption{font-size:0;white-space:nowrap}body.bare .caption b{display:n
 .balls span.pop{animation:pop .45s var(--spring)}
 
 /* ---------- white sheet ---------- */
-.sheet{margin-top:24px;background:#fff;border-radius:24px 24px 0 0;padding:24px 16px 140px;display:flex;flex-direction:column;gap:28px}
+.sheet{margin-top:31px;background:#fff;border-radius:24px 24px 0 0;padding:24px 16px 150px;display:flex;flex-direction:column;gap:32px}
 .sec h3{font-size:18px;line-height:22px;font-weight:700}
 .games{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px;row-gap:12px}
 .game{position:relative;height:56px;display:grid;place-items:center;border-radius:12px;transition:transform .15s,background .15s}
 .game:active{transform:scale(.94);background:var(--bg)}
 .game img{max-width:92px;max-height:44px;object-fit:contain;mix-blend-mode:multiply}
 .hot{position:absolute;top:-4px;right:6px;background:var(--red);color:#fff;font-size:10px;font-weight:700;line-height:12px;padding:3px 7px;border-radius:100px 100px 100px 0;animation:wiggle 4s 2s ease-in-out infinite;transform-origin:0 100%}
-.utils{display:grid;grid-template-columns:repeat(3,1fr);margin-top:16px;row-gap:18px}
+.utils{display:grid;grid-template-columns:repeat(3,1fr);margin-top:16px;row-gap:16px}
 .util{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;line-height:14px;text-align:center}
 .util img{width:40px;height:40px;transition:transform .25s var(--spring)}
 .util:active img{transform:scale(.88)}
@@ -149,11 +149,13 @@ body.bare .caption{font-size:0;white-space:nowrap}body.bare .caption b{display:n
 .qa .ans>div{overflow:hidden}
 .qa .ans p{padding:0 12px 12px;font-size:12px;line-height:16px;color:var(--sub)}
 .cross{display:flex;gap:8px;margin-top:12px}
-.xcard{flex:1;display:flex;align-items:center;gap:8px;border:1px solid var(--bd);border-radius:12px;padding:12px 8px 12px 12px;font-size:12px;line-height:14px;transition:transform .15s}
+.xcard{flex:1;display:flex;align-items:center;gap:8px;border:1px solid var(--bd);border-radius:12px;padding:13px 8px 13px 8px;min-height:64px;font-size:12px;line-height:14px;transition:transform .15s}
 .xcard:active{transform:scale(.97)}
-.xcard .ic{flex:0 0 32px;height:32px;border-radius:50%;background:var(--red05);display:grid;place-items:center}
-.xcard .ic img{width:20px;height:20px}
-.xcard span{flex:1}
+.xcard .ic{flex:0 0 36px;width:36px;height:36px;border-radius:50%;object-fit:contain}
+.xcard span{flex:1;text-align:left}
+.promo{display:block;width:343px;height:111px;border-radius:12px;overflow:hidden;background:#fff;transition:transform .15s}
+.promo:active{transform:scale(.98)}
+.promo img{width:100%;height:100%;object-fit:cover}
 .age{text-align:center;font-size:12px;color:var(--subl)}
 
 /* ---------- scroll reveal ---------- */
@@ -163,13 +165,13 @@ body.bare .caption{font-size:0;white-space:nowrap}body.bare .caption b{display:n
 /* ---------- entry ---------- */
 .enter{opacity:0;transform:translateY(12px);animation:enter .6s var(--out) forwards}
 
-/* ---------- floating guide (Thần Tài) — Figma 10261:14878 ---------- */
-.guide{position:absolute;right:22px;bottom:60px;z-index:30;width:101px;height:82px;pointer-events:none}
+/* ---------- floating guide (Thần Tài) — Figma 10261:14708 › Thần Tài nổi ---------- */
+.guide{position:absolute;right:22px;bottom:68px;z-index:30;width:113px;height:84px;pointer-events:none}
 .guide.show{pointer-events:auto}
 .guide.closing{opacity:0;transform:translateY(12px) scale(.9);transition:opacity .2s ease-in,transform .2s ease-in}
 /* mascot sits in a clip window whose bottom edge is hidden inside the label, so it can hide fully behind it */
-.guide .peek{position:absolute;left:0;top:-40px;width:101px;height:110px;overflow:hidden;pointer-events:none}
-.guide .mascot{position:absolute;left:8px;top:40px;width:85px;height:54px;padding:0;pointer-events:auto;transform:translateY(60px);transition:transform .7s var(--spring)}
+.guide .peek{position:absolute;left:0;top:-40px;width:113px;height:112px;overflow:hidden;pointer-events:none}
+.guide .mascot{position:absolute;left:14px;top:40px;width:85px;height:54px;padding:0;pointer-events:auto;transform:translateY(60px);transition:transform .7s var(--spring)}
 .guide .mascot img{position:absolute;left:0;top:0;width:85px;height:auto;pointer-events:none}
 .guide .arms{position:absolute;left:0;top:0;width:85px;height:54px;transform-origin:50% 100%}
 .guide .bod{transform-origin:50% 100%}
@@ -181,10 +183,10 @@ body.bare .caption{font-size:0;white-space:nowrap}body.bare .caption b{display:n
 .guide.waving .arm-r{animation:waveR .45s ease-in-out 4}
 .guide.waving .arm-l{animation:waveL .45s ease-in-out 4}
 .guide.waving .bod,.guide.waving .arms{animation:sway 1.8s ease-in-out 1}
-.guide .label{position:absolute;left:0;top:40px;width:101px;height:42px;background:#fff;border:1px solid #f899ad;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.04);font-size:12px;line-height:14px;font-weight:700;color:var(--txt);text-align:center;transform:scale(.6);opacity:0;transform-origin:50% 100%;transition:transform .35s var(--spring),opacity .2s}
+.guide .label{position:absolute;left:0;top:40px;width:113px;height:44px;background:url(assets/guide-book.png) 0 0/113px 44px no-repeat;padding:0 0 10px;font-size:12px;line-height:14px;font-weight:700;color:#6a3300;text-align:center;transform:scale(.6);opacity:0;transform-origin:50% 100%;transition:transform .35s var(--spring),opacity .2s}
 .guide.show .label{transform:none;opacity:1}
 .guide .label:active{transform:scale(.96)}
-.guide .x{position:absolute;left:77px;top:-9px;width:24px;height:24px;border-radius:50%;background:var(--txt);border:2px solid #fff;display:grid;place-items:center;opacity:0;transform:scale(.5);transition:opacity .15s .2s,transform .3s .2s var(--spring)}
+.guide .x{position:absolute;left:89px;top:-9px;width:24px;height:24px;border-radius:50%;background:var(--txt);border:2px solid #fff;display:grid;place-items:center;opacity:0;transform:scale(.5);transition:opacity .15s .2s,transform .3s .2s var(--spring)}
 .guide .x:before{content:"";position:absolute;inset:-10px}
 .guide.show .x{opacity:1;transform:none}
 @keyframes waveR{0%,100%{transform:rotate(0)}50%{transform:rotate(-55deg)}}
@@ -343,6 +345,8 @@ body.bare .caption{font-size:0;white-space:nowrap}body.bare .caption b{display:n
           </div>
         </div>
 
+        <button class="promo rv" data-toast="Mở khuyến mãi Gửi tiết kiệm MBV"><img src="assets/promo-mbv.jpg" alt="Viettel Money x MBV: Gửi tiết kiệm MBV, lãi suất lên tới 8,61%/năm"></button>
+
         <div class="sec rv">
           <h3>Câu hỏi thường gặp</h3>
           <div class="faq">
@@ -356,8 +360,8 @@ body.bare .caption{font-size:0;white-space:nowrap}body.bare .caption b{display:n
         <div class="sec rv">
           <h3>Trải nghiệm thêm xổ số khác trên Viettel Money</h3>
           <div class="cross">
-            <button class="xcard" data-toast="Mở Xổ số truyền thống, Keno"><span class="ic"><img src="assets/ic-voucher.png" alt=""></span><span>Xổ số truyền thống, Keno</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="m6 3.5 4.5 4.5L6 12.5" stroke="#7a7a7a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <button class="xcard" data-toast="Mở Xổ số truyền thống"><span class="ic"><img src="assets/ic-voucher.png" alt=""></span><span>Xổ số truyền thống</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="m6 3.5 4.5 4.5L6 12.5" stroke="#7a7a7a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="xcard" data-toast="Mở Xổ số kiến thiết, Keno (Vicon)"><img class="ic" src="assets/logo-vicon.png" alt=""><span>Xổ số kiến thiết, Keno</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="m6 3.5 4.5 4.5L6 12.5" stroke="#7a7a7a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="xcard" data-toast="Mở Xổ số kiến thiết (Neslott)"><img class="ic" src="assets/logo-neslott.png" alt=""><span>Xổ số kiến thiết</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="m6 3.5 4.5 4.5L6 12.5" stroke="#7a7a7a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           </div>
         </div>
 
