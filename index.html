@@ -457,21 +457,24 @@ body.bare .caption{font-size:0;white-space:nowrap}body.bare .caption b{display:n
   $$('.qa').forEach(q => $('button', q).addEventListener('click', () => { const o = q.classList.toggle('open'); $('button', q).setAttribute('aria-expanded', o); }));
 
   /* floating guide */
-  const g = $('#guide'); let collapseT, closed = false;
+  const g = $('#guide'); let collapseT, riseT, closed = false;
+  const HIDE_AFTER = 6500, PEEK_AGAIN = 8000; /* ms: shown → tuck behind label → rise & wave again, on a loop */
   const wave = () => { g.classList.remove('waving'); void g.offsetWidth; g.classList.add('waving'); };
   $('.arm-r', g).addEventListener('animationend', () => g.classList.remove('waving'));
-  const expand = () => { if (closed) return; const wasMini = g.classList.contains('mini'); g.classList.remove('mini'); clearTimeout(collapseT);
-    if (wasMini) setTimeout(wave, 350); collapseT = setTimeout(() => g.classList.add('mini'), 6500); };
+  const collapse = () => { if (closed) return; clearTimeout(collapseT); clearTimeout(riseT); g.classList.add('mini');
+    riseT = setTimeout(function again() { if (document.hidden) { riseT = setTimeout(again, 1000); return; } expand(); }, PEEK_AGAIN); };
+  const expand = () => { if (closed) return; const wasMini = g.classList.contains('mini'); g.classList.remove('mini'); clearTimeout(collapseT); clearTimeout(riseT);
+    if (wasMini) setTimeout(wave, 450); collapseT = setTimeout(collapse, HIDE_AFTER); };
   /* entrance: label pops in → mascot rises from behind it → waves */
   setTimeout(() => { g.classList.add('show'); setTimeout(() => { g.classList.add('up', 'rising'); setTimeout(wave, RM ? 0 : 1350); }, RM ? 0 : 350); expand(); }, RM ? 0 : 1000);
   $('.mascot', g).addEventListener('animationend', e => { if (e.animationName === 'rise') g.classList.remove('rising'); });
   $('#mascot').addEventListener('click', () => { if (g.classList.contains('mini')) expand(); else say('Mở Cẩm nang hướng dẫn chơi Vietlott (prototype)'); });
   $('#guideLabel').addEventListener('click', () => { if (g.classList.contains('mini')) expand(); say('Mở Cẩm nang hướng dẫn chơi Vietlott (prototype)'); });
-  $('#guideX').addEventListener('click', e => { e.stopPropagation(); closed = true; clearTimeout(collapseT); g.classList.add('closing'); g.classList.remove('show');
+  $('#guideX').addEventListener('click', e => { e.stopPropagation(); closed = true; clearTimeout(collapseT); clearTimeout(riseT); g.classList.add('closing'); g.classList.remove('show');
     setTimeout(() => { g.style.display = 'none'; say('Đã tắt hướng dẫn. Tải lại trang để xem lại.'); }, 220); });
 
   sc.addEventListener('scroll', () => { const y = sc.scrollTop; bar.classList.toggle('solid', y > 24);
-    if (y > sc.clientHeight && g.classList.contains('show') && !g.classList.contains('mini')) { clearTimeout(collapseT); g.classList.add('mini'); } }, { passive: true });
+    if (y > sc.clientHeight && g.classList.contains('show') && !g.classList.contains('mini')) collapse(); }, { passive: true });
 
   /* scale mockup to fit the window (phone + desktop); caption link toggles full-screen */
   const stage = $('#stage'), modeBtn = $('#modeBtn');
