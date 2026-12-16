@@ -163,21 +163,36 @@ body.bare .caption{font-size:0;white-space:nowrap}body.bare .caption b{display:n
 /* ---------- entry ---------- */
 .enter{opacity:0;transform:translateY(12px);animation:enter .6s var(--out) forwards}
 
-/* ---------- floating guide (Thần Tài) ---------- */
-.guide{position:absolute;right:8px;bottom:46px;z-index:30;display:flex;flex-direction:column;align-items:center;opacity:0;transform:translateX(40px) scale(.8);pointer-events:none;transition:opacity .25s,transform .45s var(--spring)}
-.guide.show{opacity:1;transform:none;pointer-events:auto}
-.guide.closing{opacity:0;transform:translateX(40px);transition:opacity .2s ease-in,transform .2s ease-in}
-.guide .mascot{width:88px;height:88px;transition:width .3s var(--out),height .3s var(--out)}
-.guide .mascot img{width:100%;height:100%}
-.guide.wave .mascot img{animation:wave .6s ease-in-out 2;transform-origin:50% 90%}
-.guide .label{margin-top:-14px;background:var(--yel);border:1px solid var(--or100);border-radius:12px;padding:6px 10px;font-size:12px;line-height:14px;font-weight:700;text-align:center;transform:scale(.6);opacity:0;transition:transform .2s .15s var(--out),opacity .2s .15s}
+/* ---------- floating guide (Thần Tài) — Figma 10261:14878 ---------- */
+.guide{position:absolute;right:22px;bottom:60px;z-index:30;width:101px;height:82px;pointer-events:none}
+.guide.show{pointer-events:auto}
+.guide.closing{opacity:0;transform:translateY(12px) scale(.9);transition:opacity .2s ease-in,transform .2s ease-in}
+/* mascot sits in a clip window whose bottom edge is hidden inside the label, so it can hide fully behind it */
+.guide .peek{position:absolute;left:0;top:-40px;width:101px;height:110px;overflow:hidden;pointer-events:none}
+.guide .mascot{position:absolute;left:8px;top:40px;width:85px;height:54px;padding:0;pointer-events:auto;transform:translateY(60px);transition:transform .7s var(--spring)}
+.guide .mascot img{position:absolute;left:0;top:0;width:85px;height:auto;pointer-events:none}
+.guide .arms{position:absolute;left:0;top:0;width:85px;height:54px;transform-origin:50% 100%}
+.guide .bod{transform-origin:50% 100%}
+.guide .arm-r{transform-origin:54px 39px}
+.guide .arm-l{transform-origin:24px 37px}
+.guide.up .mascot{transform:translateY(0)}
+.guide.mini .mascot{transform:translateY(24px);transition:transform .45s var(--out)}
+.guide.rising .mascot{animation:rise 1.5s var(--out) both}
+.guide.up .bod{animation:mbob 3.2s ease-in-out .9s infinite}
+.guide.waving .arm-r{animation:waveR .45s ease-in-out 4}
+.guide.waving .arm-l{animation:waveL .45s ease-in-out 4}
+.guide.waving .bod,.guide.waving .arms{animation:sway 1.8s ease-in-out 1}
+.guide .label{position:absolute;left:0;top:40px;width:101px;height:42px;background:#fff;border:1px solid #f899ad;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.04);font-size:12px;line-height:14px;font-weight:700;color:var(--txt);text-align:center;transform:scale(.6);opacity:0;transform-origin:50% 100%;transition:transform .35s var(--spring),opacity .2s}
 .guide.show .label{transform:none;opacity:1}
-.guide .x{position:absolute;right:-2px;top:0;width:24px;height:24px;border-radius:50%;background:var(--txt);border:2px solid #fff;display:grid;place-items:center;opacity:0;transition:opacity .15s .35s}
+.guide .label:active{transform:scale(.96)}
+.guide .x{position:absolute;left:77px;top:-9px;width:24px;height:24px;border-radius:50%;background:var(--txt);border:2px solid #fff;display:grid;place-items:center;opacity:0;transform:scale(.5);transition:opacity .15s .2s,transform .3s .2s var(--spring)}
 .guide .x:before{content:"";position:absolute;inset:-10px}
-.guide.show .x{opacity:1}
-.guide.mini .mascot{width:64px;height:64px}
-.guide.mini .label{transform:none;opacity:1}
-.guide.mini .x{opacity:1}
+.guide.show .x{opacity:1;transform:none}
+@keyframes waveR{0%,100%{transform:rotate(0)}50%{transform:rotate(-55deg)}}
+@keyframes waveL{0%,100%{transform:rotate(0)}50%{transform:rotate(8deg)}}
+@keyframes sway{0%,100%{transform:rotate(0)}30%{transform:rotate(-3deg)}70%{transform:rotate(2deg)}}
+@keyframes rise{0%{transform:translateY(64px)}30%{transform:translateY(26px)}50%{transform:translateY(26px)}62%{transform:translateY(28px)}88%{transform:translateY(-3px)}100%{transform:translateY(0)}}
+@keyframes mbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
 
 /* ---------- toast ---------- */
 .toast{position:absolute;left:50%;bottom:110px;z-index:40;transform:translate(-50%,20px);opacity:0;background:rgba(34,34,34,.92);color:#fff;font-size:13px;padding:10px 14px;border-radius:12px;white-space:nowrap;transition:opacity .2s,transform .3s var(--out);pointer-events:none}
@@ -364,7 +379,12 @@ body.bare .caption{font-size:0;white-space:nowrap}body.bare .caption b{display:n
   </div>
 
   <div class="guide" id="guide" aria-live="polite">
-    <button class="mascot" id="mascot" aria-label="Hướng dẫn chơi Vietlott"><img src="assets/mascot.png" alt=""></button>
+    <div class="peek">
+      <button class="mascot" id="mascot" aria-label="Hướng dẫn chơi Vietlott">
+        <span class="arms"><img class="arm-l" src="assets/mascot2-arm-l.png" alt=""><img class="arm-r" src="assets/mascot2-arm-r.png" alt=""></span>
+        <img class="bod" src="assets/mascot2-body.png" alt="">
+      </button>
+    </div>
     <button class="label" id="guideLabel">Hướng dẫn<br>chơi Vietlott</button>
     <button class="x" id="guideX" aria-label="Tắt hướng dẫn"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
@@ -438,10 +458,15 @@ body.bare .caption{font-size:0;white-space:nowrap}body.bare .caption b{display:n
 
   /* floating guide */
   const g = $('#guide'); let collapseT, closed = false;
-  const expand = () => { if (closed) return; g.classList.remove('mini'); clearTimeout(collapseT); collapseT = setTimeout(() => g.classList.add('mini'), 5000); };
-  setTimeout(() => { g.classList.add('show'); setTimeout(() => { g.classList.add('wave'); }, 450); expand(); }, RM ? 0 : 600 + 400);
+  const wave = () => { g.classList.remove('waving'); void g.offsetWidth; g.classList.add('waving'); };
+  $('.arm-r', g).addEventListener('animationend', () => g.classList.remove('waving'));
+  const expand = () => { if (closed) return; const wasMini = g.classList.contains('mini'); g.classList.remove('mini'); clearTimeout(collapseT);
+    if (wasMini) setTimeout(wave, 350); collapseT = setTimeout(() => g.classList.add('mini'), 6500); };
+  /* entrance: label pops in → mascot rises from behind it → waves */
+  setTimeout(() => { g.classList.add('show'); setTimeout(() => { g.classList.add('up', 'rising'); setTimeout(wave, RM ? 0 : 1350); }, RM ? 0 : 350); expand(); }, RM ? 0 : 1000);
+  $('.mascot', g).addEventListener('animationend', e => { if (e.animationName === 'rise') g.classList.remove('rising'); });
   $('#mascot').addEventListener('click', () => { if (g.classList.contains('mini')) expand(); else say('Mở Cẩm nang hướng dẫn chơi Vietlott (prototype)'); });
-  $('#guideLabel').addEventListener('click', () => say('Mở Cẩm nang hướng dẫn chơi Vietlott (prototype)'));
+  $('#guideLabel').addEventListener('click', () => { if (g.classList.contains('mini')) expand(); say('Mở Cẩm nang hướng dẫn chơi Vietlott (prototype)'); });
   $('#guideX').addEventListener('click', e => { e.stopPropagation(); closed = true; clearTimeout(collapseT); g.classList.add('closing'); g.classList.remove('show');
     setTimeout(() => { g.style.display = 'none'; say('Đã tắt hướng dẫn. Tải lại trang để xem lại.'); }, 220); });
 

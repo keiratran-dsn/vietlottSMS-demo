@@ -8,7 +8,7 @@ Animation có trong bản này:
 - Carousel vé jackpot tự trượt, chấm vị trí co giãn, kéo tay thì dừng tự trượt.
 - Bingo18 hết giờ thì quay số mới (bóng lăn rồi bật ra), tăng mã kỳ.
 - Tag "Quay hôm nay" có vệt sáng, tag HOT lắc nhẹ, phản hồi khi chạm, các khối hiện dần khi cuộn.
-- Hướng dẫn nổi (Thần Tài): vào sau 600 ms bằng spring, vẫy 1 lần, nhãn "Hướng dẫn chơi Vietlott" luôn hiện; sau 5 s hoặc khi cuộn quá 1 màn Thần Tài thu nhỏ còn 64px nhưng vẫn giữ nhãn; X để tắt.
+- Hướng dẫn nổi (Thần Tài, Figma 10261:14878): sau 1 s bảng "Hướng dẫn chơi Vietlott" bật lên; mascot nấp sau bảng, ló mũ ra, dừng một nhịp rồi trồi lên hẳn và vẫy tay phải 4 lần; sau đó nhún nhẹ liên tục. Sau 6,5 s hoặc khi cuộn quá 1 màn, mascot thụt xuống chỉ còn ló nửa đầu; bấm bảng hoặc mascot để trồi lên và vẫy lại; X để tắt.
 - Tôn trọng "Giảm chuyển động" của hệ điều hành.
 
 Chạy: mở `index.html`, không cần build.
