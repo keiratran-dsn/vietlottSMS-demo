@@ -255,7 +255,72 @@ body.bare .caption{font-size:0;white-space:nowrap}body.bare .caption b{display:n
 .hd-item img{width:32px;height:32px;flex:none}
 .hd-item span{flex:1}
 .hd-item:active{background:#fafafa}
+
+/* ---------- Hướng dẫn sản phẩm (HD-02) — Figma 10323:14217 ---------- */
+.pg{position:absolute;inset:0;z-index:36;background:#fff;transform:translateX(100%);visibility:hidden;transition:transform .42s var(--out),visibility 0s .42s;box-shadow:-12px 0 32px rgba(0,0,0,.08)}
+.pg.open{transform:none;visibility:visible;transition:transform .42s var(--out)}
+.hd{transition:transform .42s var(--out),visibility 0s .42s}
+.hd.open.under{transform:translateX(-28%)}
+.pg-scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;overscroll-behavior:contain}
+.pg-scroll::-webkit-scrollbar{display:none}
+.pg-top{position:absolute;left:0;right:0;top:0;z-index:5;background:#fff;color:var(--txt);transition:box-shadow .25s}
+.pg-top.solid{box-shadow:0 1px 0 var(--bd)}
+.pg-tabs{display:flex;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth}
+.pg-tabs::-webkit-scrollbar{display:none}
+.pg-tab{position:relative;flex:none;height:46px;padding:12px 12px 14px 50px;font-size:16px;line-height:20px;font-weight:500;color:var(--subl);white-space:nowrap;box-shadow:inset 0 -2px 0 #e9e9e9;transition:color .2s}
+.pg-tab img{position:absolute;left:8px;top:10px;width:36px;height:24px;object-fit:contain}
+.pg-tab:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--red);transform:scaleX(0);transition:transform .3s var(--out)}
+.pg-tab.on{color:var(--red)}.pg-tab.on:after{transform:none}
+.pg-body{padding:156px 0 128px;display:flex;flex-direction:column;gap:40px}
+.pg-body.swap{animation:hdswap .3s ease-out}
+.pg-intro{padding:0 16px;display:flex;flex-direction:column;gap:20px}
+.pg-intro .lg{align-self:center;width:84px;height:56px;object-fit:contain}
+.pg-intro h2{margin-top:-0px;text-align:center;font-size:18px;line-height:22px;font-weight:700}
+.pg-intro p{font-size:14px;line-height:18px;color:var(--subl);text-align:justify}
+.pg-info{border:1px solid #fde5eb;background:#fffafb;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.pg-info hr{border:0;height:1px;background:#fde5eb}
+.pg-irow{display:flex;gap:12px;align-items:flex-start}
+.pg-irow img{width:32px;height:32px;flex:none}
+.pg-irow b{display:block;font-size:12px;line-height:14px;font-weight:600}
+.pg-irow strong{display:block;margin-top:8px;font-size:18px;line-height:22px;font-weight:700;color:var(--red)}
+.pg-irow small{display:block;margin-top:4px;font-size:12px;line-height:14px;color:var(--subl)}
+.pg-sec{display:flex;flex-direction:column;gap:20px}
+.pg-sec>h3{padding:0 16px;display:flex;align-items:center;gap:8px;font-size:18px;line-height:22px;font-weight:700}
+.pg-sec>h3 img{width:32px;height:32px}
+.pg-sec.note{gap:12px}
+.pg-in{padding:0 16px;display:flex;flex-direction:column;gap:20px}
+.pg-in>p{font-size:14px;line-height:18px;color:var(--subl);text-align:justify}
+.pg-step{display:flex;gap:12px}
+.pg-step .ax{flex:none;width:24px;display:flex;flex-direction:column;align-items:center;gap:4px;padding-bottom:4px}
+.pg-step .n{width:24px;height:24px;border-radius:12px;display:grid;place-items:center;font-size:12px;line-height:14px;font-weight:700;color:#fff;background:linear-gradient(180deg,#f56685,#ee0033)}
+.pg-step .ln{flex:1;width:2px;border-radius:1px;background:#fde5eb}
+.pg-step:last-child .ln{display:none}
+.pg-step .bd{flex:1;padding:2px 0 20px;display:flex;flex-direction:column;gap:8px}
+.pg-step:last-child .bd{padding-bottom:0}
+.pg-step b{font-size:14px;line-height:18px}
+.pg-step p{font-size:14px;line-height:18px;color:var(--subl)}
+.pg-jp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pg-jp.one{grid-template-columns:1fr}
+.pg-jp>div{background:#fffafb;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.pg-jp b{font-size:12px;line-height:14px}
+.pg-jp strong{font-size:14px;line-height:18px;color:var(--red)}
+.pg-jp small{font-size:12px;line-height:14px;color:var(--sub)}
+.pg-tb{border:1px solid #fde5eb;border-radius:12px;overflow:hidden;background:#fff}
+.pg-tb .h,.pg-tb .r{display:flex;align-items:center;gap:12px;padding:12px 16px}
+.pg-tb .h{padding:10px 16px;background:#fffafb;font-size:12px;line-height:14px;font-weight:700}
+.pg-tb .h span:first-child,.pg-tb .r .l{flex:1}
+.pg-tb .r{border-top:1px solid #fde5eb}
+.pg-tb .r b{display:block;font-size:14px;line-height:18px;font-weight:500}
+.pg-tb .r small{display:block;margin-top:2px;font-size:12px;line-height:14px;color:var(--subl)}
+.pg-tb .r strong{font-size:14px;line-height:18px;white-space:nowrap}
+.pg-note{border:1px solid #fef1e9;border-radius:12px;padding:16px;background:linear-gradient(180deg,#fef8f4,#fffcfb);display:flex;flex-direction:column;gap:12px}
+.pg-note li{list-style:none;display:flex;gap:8px;font-size:14px;line-height:18px}
+.pg-note li svg{flex:none;margin-top:1px}
+.pg-cta{position:absolute;left:0;right:0;bottom:0;z-index:5;background:#fff;padding:12px 20px 42px}
+.pg-cta button{width:100%;height:48px;border-radius:24px;background:var(--red);color:#fff;font-size:18px;line-height:22px;font-weight:500;transition:transform .15s,filter .15s}
+.pg-cta button:active{transform:scale(.98);filter:brightness(.95)}
 @media (prefers-reduced-motion:reduce){
+  .pg,.pg.open{transition:none!important}.pg-body.swap{animation:none}
   .hd,.hd.open,.phone .scroller,.hd-days .pill{transition:none!important}.hd-times.swap{animation:none}
   *,*:before,*:after{animation:none!important;transition-duration:.01ms!important}
   .enter,.rv{opacity:1;transform:none}
@@ -429,12 +494,12 @@ body.bare .caption{font-size:0;white-space:nowrap}body.bare .caption b{display:n
           <h3>Hướng dẫn chơi Vietlott</h3>
           <p class="sub">Chọn sản phẩm để xem cách chơi và cơ cấu giải thưởng</p>
           <div class="hd-grid">
-            <button class="hd-prod" data-toast="Mở hướng dẫn Power 6/55"><img src="assets/logo-power.png" alt="">Power 6/55</button>
-            <button class="hd-prod" data-toast="Mở hướng dẫn Mega 6/45"><img src="assets/logo-mega.png" alt="">Mega 6/45</button>
-            <button class="hd-prod" data-toast="Mở hướng dẫn Bingo18"><img src="assets/logo-bingo.png" alt="">Bingo18</button>
-            <button class="hd-prod" data-toast="Mở hướng dẫn Lotto 5/35"><img src="assets/logo-lotto.png" alt="">Lotto 5/35</button>
-            <button class="hd-prod" data-toast="Mở hướng dẫn Max 3D/3D+"><img src="assets/logo-max3d.png" alt="">Max 3D/3D+</button>
-            <button class="hd-prod" data-toast="Mở hướng dẫn Max 3D Pro"><img src="assets/logo-max3dpro.png" alt="">Max 3D Pro</button>
+            <button class="hd-prod" data-prod="power"><img src="assets/logo-power.png" alt="">Power 6/55</button>
+            <button class="hd-prod" data-prod="mega"><img src="assets/logo-mega.png" alt="">Mega 6/45</button>
+            <button class="hd-prod" data-prod="bingo"><img src="assets/logo-bingo.png" alt="">Bingo18</button>
+            <button class="hd-prod" data-prod="lotto"><img src="assets/logo-lotto.png" alt="">Lotto 5/35</button>
+            <button class="hd-prod" data-prod="max"><img src="assets/logo-max3d.png" alt="">Max 3D/3D+</button>
+            <button class="hd-prod" data-prod="maxpro"><img src="assets/logo-max3dpro.png" alt="">Max 3D Pro</button>
           </div>
           <div class="hd-cal-h"><img src="assets/icons/ic_lich_quay_thuong.svg" alt="">Lịch quay thưởng</div>
           <div class="hd-cal">
@@ -472,6 +537,22 @@ body.bare .caption{font-size:0;white-space:nowrap}body.bare .caption b{display:n
         <h1>Trung tâm hướng dẫn</h1>
       </div>
     </div>
+  </section>
+
+  <section class="pg" id="pg" aria-label="Hướng dẫn chơi Vietlott" aria-hidden="true">
+    <div class="pg-scroll" id="pgScroll"><div class="pg-body" id="pgBody"></div></div>
+    <div class="pg-top" id="pgTop">
+    <div class="status"><span class="hd-clock">9:41</span><span class="r">
+      <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="6" width="3" height="6" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.5 1 4.3a10 10 0 0 1 14 0Z" fill="currentColor"/></svg>
+      <svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2" fill="currentColor"/><rect x="24" y="4" width="1.5" height="4" rx=".75" fill="currentColor" opacity=".4"/></svg></span></div>
+      <div class="nav">
+        <button class="back" id="pgBack" aria-label="Quay lại"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M20 12H4M10 6l-6 6 6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h1>Hướng dẫn chơi Vietlott</h1>
+      </div>
+      <div class="pg-tabs" id="pgTabs" role="tablist" aria-label="Chọn sản phẩm"></div>
+    </div>
+    <div class="pg-cta"><button id="pgCta">Chơi ngay</button></div>
   </section>
   <div class="toast" id="toast"></div>
 </div>
@@ -554,7 +635,7 @@ body.bare .caption{font-size:0;white-space:nowrap}body.bare .caption b{display:n
   const openHD = () => { hd.classList.add('open'); hd.setAttribute('aria-hidden', 'false'); phone.classList.add('hd-on'); hdSc.scrollTop = 0; hdTop.classList.remove('solid'); setTimeout(() => $('#hdBack').focus({ preventScroll: true }), 450); };
   const closeHD = () => { hd.classList.remove('open'); hd.setAttribute('aria-hidden', 'true'); phone.classList.remove('hd-on'); };
   $('#hdBack').addEventListener('click', closeHD);
-  addEventListener('keydown', e => { if (e.key === 'Escape' && hd.classList.contains('open')) closeHD(); });
+  addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (pg.classList.contains('open')) closePG(); else if (hd.classList.contains('open')) closeHD(); });
   hdSc.addEventListener('scroll', () => hdTop.classList.toggle('solid', hdSc.scrollTop > 12), { passive: true });
   $$('.hd-clock').forEach(c => { const t = () => { const d = new Date(); c.textContent = d.getHours() + ':' + pad(d.getMinutes()); }; t(); setInterval(t, 15000); });
   /* lịch quay: Bingo18 & Lotto 5/35 hằng ngày; 18:00 Power + Max 3D Pro (T3-5-7), Mega (T4-6-CN), Max 3D/3D+ (T2-4-6) */
@@ -574,6 +655,90 @@ body.bare .caption{font-size:0;white-space:nowrap}body.bare .caption b{display:n
   btns.forEach(b => b.addEventListener('click', () => pick(b, true)));
   const today = btns.find(b => +b.dataset.wd === new Date().getDay());
   const initDays = () => pick(today, false);
+
+  /* ---------- Hướng dẫn sản phẩm (HD-02) ---------- */
+  /* Power 6/55 theo Figma 10323:14217; các sản phẩm khác tổng hợp từ thông tin công khai của Vietlott, chờ PO đối chiếu thể lệ */
+  const smsStep = ['Nhận thông báo trúng thưởng', 'Nếu trúng thưởng, bạn nhận SMS từ đầu số 9969 và tiền thưởng được trả theo quy định.'];
+  const once = 'Một vé trúng nhiều hạng giải chỉ được nhận giải cao nhất.';
+  const PR = {
+    power: { name: 'Power 6/55', logo: 'logo-power.png',
+      intro: 'Power 6/55 là sản phẩm xổ số tự chọn, phát hành từ 06:00 đến 22:00 hằng ngày và quay thưởng 3 lần/tuần. Giải Jackpot 1 tối thiểu 30 tỷ đồng, Jackpot 2 tối thiểu 3 tỷ đồng, được cộng dồn nếu kỳ đó chưa có người trúng.',
+      time: ['18:00', 'Thứ Ba, Thứ Năm, Thứ Bảy hằng tuần'], limit: ['10.000.000đ', 'cho mỗi sản phẩm/ngày'],
+      steps: [['Chọn bộ 6 số tham gia dự thưởng', 'Chọn 6 số khác nhau trong khoảng từ 01 đến 55 cho mỗi bộ số. Có thể tự chọn hoặc để hệ thống chọn nhanh.'], ['So sánh với kết quả kỳ quay', 'Sau mỗi kỳ quay, đối chiếu bộ số đã mua với 6 số chính và 1 số đặc biệt Vietlott công bố.'], smsStep],
+      pIntro: 'Mỗi kỳ quay chọn ra 6 số chính từ 01 đến 55 để xác định Jackpot 1, sau đó quay thêm 1 số đặc biệt từ 49 số còn lại để xác định Jackpot 2.',
+      jp: [['Jackpot 1', 'Từ 30 tỷ + tích luỹ', 'Trùng 6/6 số chính'], ['Jackpot 2', 'Từ 3 tỷ + tích luỹ', 'Trùng 5/6 số chính + số đặc biệt']],
+      tb: [['Giải Nhất', 'Trùng 5/6 số chính', '40.000.000đ'], ['Giải Nhì', 'Trùng 4/6 số chính', '500.000đ'], ['Giải Ba', 'Trùng 3/6 số chính', '50.000đ']],
+      notes: [once, 'Nhiều người cùng trúng Jackpot thì giá trị Jackpot được chia theo tỷ lệ giá trị tham gia dự thưởng.', 'Với giải Nhất, Nhì, Ba: mua bộ số trúng bao nhiêu lần thì nhận giá trị giải nhân lên tương ứng.'] },
+    mega: { name: 'Mega 6/45', logo: 'logo-mega.png',
+      intro: 'Mega 6/45 là sản phẩm xổ số tự chọn, quay thưởng 3 lần/tuần. Giải Jackpot tối thiểu 12 tỷ đồng, được cộng dồn nếu kỳ đó chưa có người trúng.',
+      time: ['18:00', 'Thứ Tư, Thứ Sáu, Chủ nhật hằng tuần'], limit: ['10.000.000đ', 'cho mỗi sản phẩm/ngày'],
+      steps: [['Chọn bộ 6 số tham gia dự thưởng', 'Chọn 6 số khác nhau trong khoảng từ 01 đến 45 cho mỗi bộ số. Có thể tự chọn hoặc để hệ thống chọn nhanh.'], ['So sánh với kết quả kỳ quay', 'Sau mỗi kỳ quay, đối chiếu bộ số đã mua với 6 số Vietlott công bố, không cần đúng thứ tự.'], smsStep],
+      pIntro: 'Mỗi kỳ quay chọn ra 6 số từ 01 đến 45. Bộ số trùng càng nhiều số thì giải càng lớn, không cần đúng thứ tự.',
+      jp: [['Jackpot', 'Từ 12 tỷ + tích luỹ', 'Trùng 6/6 số']],
+      tb: [['Giải Nhất', 'Trùng 5/6 số', '10.000.000đ'], ['Giải Nhì', 'Trùng 4/6 số', '300.000đ'], ['Giải Ba', 'Trùng 3/6 số', '30.000đ']],
+      notes: [once, 'Nhiều người cùng trúng Jackpot thì giá trị Jackpot được chia theo tỷ lệ giá trị tham gia dự thưởng.', 'Với giải Nhất, Nhì, Ba: mua bộ số trúng bao nhiêu lần thì nhận giá trị giải nhân lên tương ứng.'] },
+    bingo: { name: 'Bingo18', logo: 'logo-bingo.png',
+      intro: 'Bingo18 là xổ số quay nhanh, chỉ phát hành qua kênh điện thoại, quay liên tục trong ngày. Mỗi kỳ quay chọn ra 3 số; bạn dự đoán kết quả để nhận thưởng tới 120 lần giá trị dự thưởng.',
+      time: ['06:00 – 21:59', 'Hằng ngày, 6 phút/kỳ'], limit: ['1.000.000đ', 'tối đa cho mỗi kỳ quay'],
+      steps: [['Chọn cách chơi', 'Dự đoán tổng của 3 số được quay, hoặc chọn các cửa bổ sung theo kết quả kỳ quay.'], ['Chọn mức dự thưởng', 'Từ 10.000đ đến 1.000.000đ cho mỗi kỳ quay.'], ['Xem kết quả và nhận thưởng', 'Kết quả có ngay sau mỗi kỳ quay. Nếu trúng, bạn nhận SMS từ đầu số 9969 và tiền thưởng được trả theo quy định.']],
+      pIntro: 'Mỗi ô dự đoán có hệ số thưởng riêng. Tiền thưởng bằng giá trị dự thưởng nhân với hệ số của ô trúng.',
+      jp: [['Thưởng tối đa', 'Gấp 120 lần', 'giá trị dự thưởng mỗi kỳ']],
+      tbHead: ['Mức dự thưởng', 'Giá trị'], tb: [['Tối thiểu', 'Mỗi kỳ quay', '10.000đ'], ['Tối đa', 'Mỗi kỳ quay', '1.000.000đ']],
+      notes: ['Bingo18 chỉ phát hành qua kênh điện thoại (Vietlott SMS).', 'Hãy chơi có trách nhiệm và đặt giới hạn chi tiêu cho bản thân.'] },
+    lotto: { name: 'Lotto 5/35', logo: 'logo-lotto.png',
+      intro: 'Lotto 5/35 là xổ số tự chọn quay 2 kỳ mỗi ngày. Giải Độc đắc tối thiểu 6 tỷ đồng, được cộng dồn nếu chưa có người trúng.',
+      time: ['13:00 · 21:00', 'Hằng ngày'], limit: ['10.000.000đ', 'cho mỗi sản phẩm/ngày'],
+      steps: [['Chọn bộ số tham gia dự thưởng', 'Chọn 5 số chính từ 01 đến 35 và 1 số đặc biệt từ 01 đến 12. Có thể tự chọn hoặc để hệ thống chọn nhanh.'], ['So sánh với kết quả kỳ quay', 'Sau mỗi kỳ quay, đối chiếu bộ số đã mua với 5 số chính và số đặc biệt Vietlott công bố.'], smsStep],
+      pIntro: 'Mỗi kỳ quay chọn ra 5 số chính từ 01 đến 35 và 1 số đặc biệt từ 01 đến 12. Chỉ cần trùng số đặc biệt là đã có giải.',
+      jp: [['Độc đắc', 'Từ 6 tỷ + tích luỹ', 'Trùng 5 số chính + số đặc biệt']],
+      tb: [['Giải Nhất', 'Trùng 5 số chính', '10.000.000đ'], ['Giải Nhì', 'Trùng 4 số chính + số đặc biệt', '5.000.000đ'], ['Giải Ba', 'Trùng 4 số chính', '500.000đ'], ['Giải Tư', 'Trùng 3 số chính + số đặc biệt', '100.000đ'], ['Giải Năm', 'Trùng 3 số chính', '30.000đ'], ['Khuyến khích', 'Trùng số đặc biệt', '10.000đ']],
+      notes: [once, 'Khi cả hai kỳ quay trong ngày chưa có người trúng Độc đắc, sẽ có kỳ chia giải cho các hạng giải còn lại.', 'Mua bộ số trúng bao nhiêu lần thì nhận giá trị giải nhân lên tương ứng.'] },
+    max: { name: 'Max 3D/3D+', logo: 'logo-max3d.png',
+      intro: 'Max 3D/3D+ là xổ số tự chọn với các bộ số gồm 3 chữ số từ 000 đến 999, quay thưởng 3 lần/tuần. Max 3D chọn 1 bộ số; Max 3D+ chọn 2 bộ số với giải Nhất lên tới 1 tỷ đồng.',
+      time: ['18:00', 'Thứ Hai, Thứ Tư, Thứ Sáu hằng tuần'], limit: ['10.000.000đ', 'cho mỗi sản phẩm/ngày'],
+      steps: [['Chọn bộ số tham gia dự thưởng', 'Max 3D: chọn 1 bộ 3 chữ số. Max 3D+: chọn 2 bộ 3 chữ số, mỗi chữ số từ 0 đến 9.'], ['So sánh với kết quả kỳ quay', 'Mỗi kỳ quay chọn ra 20 bộ số cho các hạng giải. Bộ số phải trùng đúng thứ tự các chữ số.'], smsStep],
+      pIntro: 'Giá trị giải bên dưới tính cho mỗi 10.000đ dự thưởng.',
+      jp: [['Max 3D · Đặc biệt', '1.000.000đ', 'Trùng 1 trong 2 bộ số giải Đặc biệt'], ['Max 3D+ · Giải Nhất', '1.000.000.000đ', 'Trùng cả 2 bộ số giải Đặc biệt']],
+      tbHead: ['Hạng giải Max 3D', 'Giá trị giải'], tb: [['Giải Nhất', 'Trùng 1 trong 4 bộ số giải Nhất', '350.000đ'], ['Giải Nhì', 'Trùng 1 trong 6 bộ số giải Nhì', '210.000đ'], ['Giải Ba', 'Trùng 1 trong 8 bộ số giải Ba', '100.000đ']],
+      notes: [once, 'Giá trị giải nhân theo số lần dự thưởng (mỗi lần 10.000đ).', 'Max 3D+ cho dự thưởng tối đa gấp 20 lần (200.000đ) mỗi bộ số.'] },
+    maxpro: { name: 'Max 3D Pro', logo: 'logo-max3dpro.png',
+      intro: 'Max 3D Pro là xổ số tự chọn với 2 bộ số gồm 3 chữ số, quay thưởng 3 lần/tuần. Giải Đặc biệt 2 tỷ đồng khi trùng cả 2 bộ số theo đúng thứ tự.',
+      time: ['18:00', 'Thứ Ba, Thứ Năm, Thứ Bảy hằng tuần'], limit: ['10.000.000đ', 'cho mỗi sản phẩm/ngày'],
+      steps: [['Chọn 2 bộ số tham gia dự thưởng', 'Chọn 2 bộ số, mỗi bộ gồm 3 chữ số từ 000 đến 999. Có thể tự chọn hoặc để hệ thống chọn nhanh.'], ['So sánh với kết quả kỳ quay', 'Đối chiếu 2 bộ số đã mua với kết quả quay của từng hạng giải.'], smsStep],
+      pIntro: 'Giá trị giải bên dưới tính cho mỗi 10.000đ dự thưởng.',
+      jp: [['Giải Đặc biệt', '2.000.000.000đ', 'Trùng 2 bộ số theo đúng thứ tự'], ['Phụ Đặc biệt', '400.000.000đ', 'Trùng 2 bộ số, ngược thứ tự']],
+      tb: [['Giải Nhất', '', '30.000.000đ'], ['Giải Nhì', '', '10.000.000đ'], ['Giải Ba', '', '4.000.000đ'], ['Giải Tư', '', '1.000.000đ'], ['Giải Năm', '', '100.000đ'], ['Giải Sáu', '', '40.000đ']],
+      notes: [once, 'Giá trị giải nhân theo số lần dự thưởng (mỗi lần 10.000đ).'] }
+  };
+  const ORDER = ['power', 'mega', 'bingo', 'lotto', 'max', 'maxpro'];
+  const info = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="#f47527" stroke-width="1.3"/><path d="M8 7.2v3.6" stroke="#f47527" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="5.1" r=".8" fill="#f47527"/></svg>';
+  const pg = $('#pg'), pgSc = $('#pgScroll'), pgTop = $('#pgTop'), pgBody = $('#pgBody'), pgTabs = $('#pgTabs');
+  let cur = 'power';
+  const tabEls = ORDER.map(k => { const b = document.createElement('button'); b.className = 'pg-tab'; b.setAttribute('role', 'tab'); b.dataset.k = k;
+    b.innerHTML = `<img src="assets/${PR[k].logo}" alt="">${PR[k].name}`; b.addEventListener('click', () => showProd(k, true)); pgTabs.appendChild(b); return b; });
+  const renderProd = k => { const d = PR[k];
+    pgBody.innerHTML = `
+      <section class="pg-intro"><img class="lg" src="assets/${d.logo}" alt=""><h2>Hướng dẫn ${d.name}</h2><p>${d.intro}</p>
+        <div class="pg-info">
+          <div class="pg-irow"><img src="assets/icons/ic_lich_quay_thuong.svg" alt=""><div><b>Thời gian quay thưởng</b><strong>${d.time[0]}</strong><small>${d.time[1]}</small></div></div><hr>
+          <div class="pg-irow"><img src="assets/icons/ic_quan_ly_han_muc.svg" alt=""><div><b>Giới hạn mua</b><strong>${d.limit[0]}</strong><small>${d.limit[1]}</small></div></div>
+        </div></section>
+      <section class="pg-sec"><h3><img src="assets/icons/ic_cach_choi.svg" alt="">Cách chơi</h3><div class="pg-in"><div>${d.steps.map(([t, p], i) => `<div class="pg-step"><div class="ax"><span class="n">${i + 1}</span><i class="ln"></i></div><div class="bd"><b>${t}</b><p>${p}</p></div></div>`).join('')}</div></div></section>
+      <section class="pg-sec"><h3><img src="assets/icons/ic_co_cau_giai_thuong.svg" alt="">Cơ cấu giải thưởng</h3><div class="pg-in"><p>${d.pIntro}</p>
+        <div class="pg-jp${d.jp.length === 1 ? ' one' : ''}">${d.jp.map(([a, b, c]) => `<div><b>${a}</b><strong>${b}</strong><small>${c}</small></div>`).join('')}</div>
+        <div class="pg-tb"><div class="h"><span>${(d.tbHead || ['Hạng giải'])[0]}</span><span>${(d.tbHead || [, 'Giá trị giải'])[1]}</span></div>${d.tb.map(([a, b, c]) => `<div class="r"><div class="l"><b>${a}</b>${b ? `<small>${b}</small>` : ''}</div><strong>${c}</strong></div>`).join('')}</div>
+      </div></section>
+      <section class="pg-sec note"><h3><img src="assets/icons/ic_luu_y.svg" alt="">Lưu ý</h3><div class="pg-in"><ul class="pg-note">${d.notes.map(n => `<li>${info}<span>${n}</span></li>`).join('')}</ul></div></section>`;
+  };
+  const showProd = (k, anim) => { cur = k; renderProd(k); pgSc.scrollTop = 0; pgTop.classList.remove('solid');
+    tabEls.forEach(t => { const on = t.dataset.k === k; t.classList.toggle('on', on); t.setAttribute('aria-selected', on); if (on) pgTabs.scrollTo({ left: Math.max(0, t.offsetLeft - (pgTabs.clientWidth - t.offsetWidth) / 2), behavior: anim && !RM ? 'smooth' : 'auto' }); });
+    if (anim && !RM) { pgBody.classList.remove('swap'); void pgBody.offsetWidth; pgBody.classList.add('swap'); } };
+  const openPG = k => { showProd(k, false); pg.classList.add('open'); pg.setAttribute('aria-hidden', 'false'); hd.classList.add('under'); };
+  const closePG = () => { pg.classList.remove('open'); pg.setAttribute('aria-hidden', 'true'); hd.classList.remove('under'); };
+  $$('.hd-prod').forEach(b => b.addEventListener('click', () => openPG(b.dataset.prod)));
+  $('#pgBack').addEventListener('click', closePG);
+  pgSc.addEventListener('scroll', () => pgTop.classList.toggle('solid', pgSc.scrollTop > 4), { passive: true });
+  $('#pgCta').addEventListener('click', () => say('Mở mua vé ' + PR[cur].name + ' (prototype)'));
   const openGuide = () => { initDays(); openHD(); };
   $('#utilGuide').addEventListener('click', openGuide);
   $('#mascot').addEventListener('click', openGuide);

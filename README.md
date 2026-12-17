@@ -16,5 +16,6 @@ Chạy: mở `index.html`, không cần build.
 ## Trung tâm hướng dẫn (HD-01 · Figma 10320:14340)
 - Mở khi bấm Thần Tài / bảng "Hướng dẫn chơi Vietlott" hoặc ô "Hướng dẫn chơi" ở Kênh tiện ích; trượt vào từ phải, nút quay lại (hoặc Esc) để đóng.
 - Lịch quay thưởng: mặc định chọn thứ hôm nay, bấm T2…CN để đổi ngày. Dữ liệu: Bingo18 06:00–21:59 (6 phút/kỳ), Lotto 5/35 13:00 và 21:00 hằng ngày; 18:00 Power 6/55 + Max 3D Pro (T3, T5, T7), Mega 6/45 (T4, T6, CN), Max 3D/3D+ (T2, T4, T6).
-- Ô sản phẩm và các mục Cẩm nang hiện thông báo (chưa có màn chi tiết).
+- Bấm ô sản phẩm mở màn Hướng dẫn sản phẩm (HD-02 · Figma 10323:14217): tab logo 6 sản phẩm, giới thiệu, thời gian quay/giới hạn mua, Cách chơi, Cơ cấu giải thưởng, Lưu ý, nút Chơi ngay. Nội dung Power 6/55 theo Figma; 5 sản phẩm còn lại tổng hợp từ thông tin công khai của Vietlott, cần PO đối chiếu thể lệ (riêng Max 3D Pro chưa ghi điều kiện trúng từ giải Nhất trở xuống).
+- Các mục Cẩm nang hiện thông báo (chưa có màn chi tiết).
 - Câu hỏi thường gặp đã chuyển từ Home sang cuối màn này (accordion bấm để mở/đóng).
