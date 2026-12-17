@@ -204,7 +204,59 @@ body.bare .caption{font-size:0;white-space:nowrap}body.bare .caption b{display:n
 @keyframes flash{0%{color:var(--red)}30%{color:#ff6b8a}100%{color:var(--red)}}
 .amount.bump{animation:flash .6s ease-out}
 
+
+/* ---------- Trung tâm hướng dẫn (HD-01) — Figma 10320:14340 ---------- */
+.toast{z-index:50}
+.hd{position:absolute;inset:0;z-index:35;background:#fff;transform:translateX(100%);visibility:hidden;transition:transform .42s var(--out),visibility 0s .42s;box-shadow:-12px 0 32px rgba(0,0,0,.08)}
+.hd.open{transform:none;visibility:visible;transition:transform .42s var(--out)}
+.phone.hd-on .scroller{transform:translateX(-28%);transition:transform .42s var(--out)}
+.phone .scroller{transition:transform .42s var(--out)}
+.hd-scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;overscroll-behavior:contain}
+.hd-scroll::-webkit-scrollbar{display:none}
+.hd-glow{position:absolute;left:220px;top:-80px;width:220px;height:220px;border-radius:50%;background:#fef1e9;filter:blur(60px);pointer-events:none}
+.hd-top{position:absolute;left:0;right:0;top:0;height:90px;z-index:5;color:var(--txt);transition:background .25s,box-shadow .25s}
+.hd-top.solid{background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--bd)}
+.hd-top .help{position:absolute;right:12px;width:40px;height:40px;display:grid;place-items:center;border-radius:50%}
+.hd-top .help:active,.hd-top .back:active{background:rgba(0,0,0,.06)}
+.hd-body{position:relative;padding:94px 0 72px;display:flex;flex-direction:column;gap:40px}
+.hd-search{margin:0 16px;height:34px;display:flex;align-items:center;gap:8px;padding:0 12px;background:#f4f4f4;border:1px solid #e9e9e9;border-radius:12px}
+.hd-search input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:14px;color:var(--txt);outline:none}
+.hd-search input::placeholder{color:#a7a7a7}
+.hd-search:focus-within{border-color:#c9c9c9;background:#fff}
+.hd-blk{position:relative;padding:0 16px}
+.hd-blk h3{font-size:18px;line-height:22px;font-weight:700}
+.hd-blk .sub{margin-top:12px;width:247px;font-size:14px;line-height:18px;color:var(--subl)}
+.hd-illus{position:absolute;right:32px;top:-15px;width:84px;height:88px;pointer-events:none}
+.hd-grid{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.hd-prod{height:76px;border-radius:12px;background:#fbfbfb;display:flex;flex-direction:column;align-items:center;padding-top:10px;gap:4px;font-size:12px;line-height:14px;transition:transform .15s,background .15s}
+.hd-prod img{width:60px;height:40px;object-fit:contain}
+.hd-prod:active{transform:scale(.96);background:#f4f4f4}
+.hd-cal-h{margin-top:16px;display:flex;align-items:center;gap:12px;font-size:16px;line-height:20px;font-weight:500}
+.hd-cal-h img{width:40px;height:40px}
+.hd-cal{margin-top:8px;border:1px solid #fde5eb;border-radius:16px;background:linear-gradient(180deg,#fffafb,#fff);padding:8px 8px 0}
+.hd-days{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:4px;border-radius:12px;background:linear-gradient(90deg,#fef2f5,#fef8f4)}
+.hd-days .pill{position:absolute;left:4px;top:4px;height:34px;border-radius:8px;background:linear-gradient(135deg,#ee0033,#f56685);box-shadow:0 4px 10px -4px rgba(238,0,51,.55);transition:transform .38s var(--spring)}
+.hd-days button{position:relative;height:34px;border-radius:8px;font-size:14px;line-height:18px;font-weight:500;color:var(--sub);transition:color .2s}
+.hd-days button.on{color:#fff;font-weight:700}
+.hd-times{padding:16px 12px;display:flex;flex-direction:column;gap:12px}
+.hd-times.swap{animation:hdswap .32s var(--out)}
+@keyframes hdswap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hd-row{display:flex;align-items:center;gap:8px;min-height:22px}
+.hd-row .t{width:96px;flex:none;font-size:14px;line-height:18px;font-weight:500}
+.hd-row .ps{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.hd-chip{padding:4px 8px;border-radius:6px;font-size:12px;line-height:14px;font-weight:500;white-space:nowrap}
+.hd-chip.bingo{background:#fef2f5;color:#ee0033}.hd-chip.lotto{background:#f4fafa;color:#59b16f}
+.hd-chip.power{background:#fef1e9;color:#f47527}.hd-chip.max,.hd-chip.maxpro{background:#f4f4f4;color:#8c4aef}
+.hd-chip.mega{background:#f1f4fd;color:#3b5bd6}
+.hd-row .note{font-size:12px;line-height:14px;color:var(--subl)}
+.hd-list{margin-top:12px;display:flex;flex-direction:column}
+.hd-item{display:flex;align-items:center;gap:12px;min-height:60px;padding:12px 0;text-align:left;font-size:14px;line-height:18px;border-bottom:1px solid #f4f4f4;transition:background .15s}
+.hd-item:last-child{border-bottom:0;min-height:56px}
+.hd-item img{width:32px;height:32px;flex:none}
+.hd-item span{flex:1}
+.hd-item:active{background:#fafafa}
 @media (prefers-reduced-motion:reduce){
+  .hd,.hd.open,.phone .scroller,.hd-days .pill{transition:none!important}.hd-times.swap{animation:none}
   *,*:before,*:after{animation:none!important;transition-duration:.01ms!important}
   .enter,.rv{opacity:1;transform:none}
   .guide{transition:opacity .2s!important}
@@ -324,7 +376,7 @@ body.bare .caption{font-size:0;white-space:nowrap}body.bare .caption b{display:n
             <button class="util" data-toast="Mở Lịch sử mua"><img src="assets/icons/ic_lich_su_mua_ve.svg" alt="">Lịch sử mua</button>
             <button class="util" data-toast="Mở Quản lý hạn mức"><img src="assets/icons/ic_quan_ly_han_muc.svg" alt="">Quản lý hạn mức</button>
             <button class="util" data-toast="Mở Kết quả xổ số"><img src="assets/icons/ic_ket_qua_xo_so.svg" alt="">Kết quả xổ số</button>
-            <button class="util" data-toast="Mở Hướng dẫn chơi"><img src="assets/icons/ic_huong_dan_choi.svg" alt="">Hướng dẫn chơi</button>
+            <button class="util" id="utilGuide"><img src="assets/icons/ic_huong_dan_choi.svg" alt="">Hướng dẫn chơi</button>
             <button class="util" data-toast="Gọi CSKH"><img src="assets/icons/ic_cham_soc_khach_hang.svg" alt="">CSKH</button>
           </div>
         </div>
@@ -375,6 +427,54 @@ body.bare .caption{font-size:0;white-space:nowrap}body.bare .caption b{display:n
     <button class="label" id="guideLabel">Hướng dẫn<br>chơi Vietlott</button>
     <button class="x" id="guideX" aria-label="Tắt hướng dẫn"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
+
+  <section class="hd" id="hd" aria-label="Trung tâm hướng dẫn" aria-hidden="true">
+    <div class="hd-scroll" id="hdScroll">
+      <div class="hd-glow" aria-hidden="true"></div>
+      <div class="hd-body">
+        <label class="hd-search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="7.2" cy="7.2" r="5.2" stroke="#4e4e4e" stroke-width="1.4"/><path d="m11 11 3 3" stroke="#4e4e4e" stroke-width="1.4" stroke-linecap="round"/></svg><input type="search" placeholder="Tìm hướng dẫn, câu hỏi về Vietlott" aria-label="Tìm hướng dẫn"></label>
+
+        <section class="hd-blk">
+          <img class="hd-illus" src="assets/hd-illus.png" alt="">
+          <h3>Hướng dẫn chơi Vietlott</h3>
+          <p class="sub">Chọn sản phẩm để xem cách chơi và cơ cấu giải thưởng</p>
+          <div class="hd-grid">
+            <button class="hd-prod" data-toast="Mở hướng dẫn Power 6/55"><img src="assets/logo-power.png" alt="">Power 6/55</button>
+            <button class="hd-prod" data-toast="Mở hướng dẫn Mega 6/45"><img src="assets/logo-mega.png" alt="">Mega 6/45</button>
+            <button class="hd-prod" data-toast="Mở hướng dẫn Bingo18"><img src="assets/logo-bingo.png" alt="">Bingo18</button>
+            <button class="hd-prod" data-toast="Mở hướng dẫn Lotto 5/35"><img src="assets/logo-lotto.png" alt="">Lotto 5/35</button>
+            <button class="hd-prod" data-toast="Mở hướng dẫn Max 3D/3D+"><img src="assets/logo-max3d.png" alt="">Max 3D/3D+</button>
+            <button class="hd-prod" data-toast="Mở hướng dẫn Max 3D Pro"><img src="assets/logo-max3dpro.png" alt="">Max 3D Pro</button>
+          </div>
+          <div class="hd-cal-h"><img src="assets/icons/ic_lich_quay_thuong.svg" alt="">Lịch quay thưởng</div>
+          <div class="hd-cal">
+            <div class="hd-days" id="hdDays" role="tablist" aria-label="Chọn ngày"><i class="pill" aria-hidden="true"></i></div>
+            <div class="hd-times" id="hdTimes"></div>
+          </div>
+        </section>
+
+        <section class="hd-blk">
+          <h3>Cẩm nang hướng dẫn</h3>
+          <div class="hd-list">
+            <button class="hd-item" data-toast="Mở Hướng dẫn đăng ký tài khoản"><img src="assets/icons/ic_tai_khoan.svg" alt=""><span>Hướng dẫn đăng ký tài khoản dự thưởng Vietlott SMS</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="m6 3.5 4.5 4.5L6 12.5" stroke="#7a7a7a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="hd-item" data-toast="Mở Hướng dẫn mua vé"><img src="assets/icons/ic_lich_su_mua_ve.svg" alt=""><span>Hướng dẫn mua vé Vietlott SMS trên Viettel Money</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="m6 3.5 4.5 4.5L6 12.5" stroke="#7a7a7a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="hd-item" data-toast="Mở Hướng dẫn nhận thưởng"><img src="assets/icons/ic_tai_khoan_nhan_thuong.svg" alt=""><span>Hướng dẫn nhận thưởng khi trúng thưởng</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="m6 3.5 4.5 4.5L6 12.5" stroke="#7a7a7a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div class="hd-top" id="hdTop">
+    <div class="status"><span class="hd-clock">9:41</span><span class="r">
+      <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="6" width="3" height="6" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.5 1 4.3a10 10 0 0 1 14 0Z" fill="currentColor"/></svg>
+      <svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2" fill="currentColor"/><rect x="24" y="4" width="1.5" height="4" rx=".75" fill="currentColor" opacity=".4"/></svg></span></div>
+      <div class="nav">
+        <button class="back" id="hdBack" aria-label="Quay lại"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M20 12H4M10 6l-6 6 6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h1>Trung tâm hướng dẫn</h1>
+        <button class="help" aria-label="Trợ giúp" data-toast="Liên hệ tổng đài hỗ trợ"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="16.9" r="1" fill="currentColor"/></svg></button>
+      </div>
+    </div>
+  </section>
   <div class="toast" id="toast"></div>
 </div>
 </div>
@@ -450,7 +550,34 @@ body.bare .caption{font-size:0;white-space:nowrap}body.bare .caption b{display:n
   /* entrance, once: label pops in → mascot rises from behind it → waves; afterwards it just bobs gently */
   setTimeout(() => { g.classList.add('show'); setTimeout(() => { g.classList.add('up', 'rising'); setTimeout(wave, RM ? 0 : 1350); }, RM ? 0 : 350); }, RM ? 0 : 1000);
   $('.mascot', g).addEventListener('animationend', e => { if (e.animationName === 'rise') g.classList.remove('rising'); });
-  const openGuide = () => say('Mở Cẩm nang hướng dẫn chơi Vietlott (prototype)');
+
+  /* ---------- Trung tâm hướng dẫn (HD-01) ---------- */
+  const phone = $('#phone'), hd = $('#hd'), hdSc = $('#hdScroll'), hdTop = $('#hdTop');
+  const openHD = () => { hd.classList.add('open'); hd.setAttribute('aria-hidden', 'false'); phone.classList.add('hd-on'); hdSc.scrollTop = 0; hdTop.classList.remove('solid'); setTimeout(() => $('#hdBack').focus({ preventScroll: true }), 450); };
+  const closeHD = () => { hd.classList.remove('open'); hd.setAttribute('aria-hidden', 'true'); phone.classList.remove('hd-on'); };
+  $('#hdBack').addEventListener('click', closeHD);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && hd.classList.contains('open')) closeHD(); });
+  hdSc.addEventListener('scroll', () => hdTop.classList.toggle('solid', hdSc.scrollTop > 12), { passive: true });
+  $$('.hd-clock').forEach(c => { const t = () => { const d = new Date(); c.textContent = d.getHours() + ':' + pad(d.getMinutes()); }; t(); setInterval(t, 15000); });
+  /* lịch quay: Bingo18 & Lotto 5/35 hằng ngày; 18:00 Power + Max 3D Pro (T3-5-7), Mega (T4-6-CN), Max 3D/3D+ (T2-4-6) */
+  const P = { bingo: 'Bingo18', lotto: 'Lotto 5/35', power: 'Power 6/55', maxpro: 'Max 3D Pro', mega: 'Mega 6/45', max: 'Max 3D/3D+' };
+  const eve = { 1: ['max'], 2: ['power', 'maxpro'], 3: ['mega', 'max'], 4: ['power', 'maxpro'], 5: ['mega', 'max'], 6: ['power', 'maxpro'], 0: ['mega'] };
+  const days = [['T2', 1], ['T3', 2], ['T4', 3], ['T5', 4], ['T6', 5], ['T7', 6], ['CN', 0]];
+  const dayBox = $('#hdDays'), pill = $('.pill', dayBox), times = $('#hdTimes');
+  const chip = k => `<span class="hd-chip ${k}">${P[k]}</span>`;
+  const renderDay = (wd, anim) => {
+    const rows = [['06:00 – 21:59', chip('bingo') + '<span class="note">6 phút/kỳ</span>'], ['13:00', chip('lotto')], ['18:00', eve[wd].map(chip).join('')], ['21:00', chip('lotto')]];
+    times.innerHTML = rows.map(([t, c]) => `<div class="hd-row"><span class="t">${t}</span><span class="ps">${c}</span></div>`).join('');
+    if (anim && !RM) { times.classList.remove('swap'); void times.offsetWidth; times.classList.add('swap'); }
+  };
+  const btns = days.map(([lb, wd]) => { const b = document.createElement('button'); b.textContent = lb; b.setAttribute('role', 'tab'); b.dataset.wd = wd; dayBox.appendChild(b); return b; });
+  const pick = (b, anim) => { btns.forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', on); });
+    pill.style.width = b.offsetWidth + 'px'; pill.style.transform = `translateX(${b.offsetLeft - 4}px)`; renderDay(+b.dataset.wd, anim); };
+  btns.forEach(b => b.addEventListener('click', () => pick(b, true)));
+  const today = btns.find(b => +b.dataset.wd === new Date().getDay());
+  const initDays = () => pick(today, false);
+  const openGuide = () => { initDays(); openHD(); };
+  $('#utilGuide').addEventListener('click', openGuide);
   $('#mascot').addEventListener('click', openGuide);
   $('#guideLabel').addEventListener('click', openGuide);
   $('#guideX').addEventListener('click', e => { e.stopPropagation(); closed = true; g.classList.add('closing'); g.classList.remove('show');
