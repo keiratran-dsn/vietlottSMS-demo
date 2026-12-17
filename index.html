@@ -235,11 +235,11 @@ body.bare .caption{font-size:0;white-space:nowrap}body.bare .caption b{display:n
 .hd-cal-h img{width:40px;height:40px}
 .hd-cal{margin-top:8px;border:1px solid #fde5eb;border-radius:16px;background:linear-gradient(180deg,#fffafb,#fff);padding:8px 8px 0}
 .hd-days{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:4px;border-radius:12px;background:linear-gradient(90deg,#fef2f5,#fef8f4)}
-.hd-days .pill{position:absolute;left:4px;top:4px;height:34px;border-radius:8px;background:linear-gradient(135deg,#ee0033,#f56685);box-shadow:0 4px 10px -4px rgba(238,0,51,.55);transition:transform .28s var(--out),width .28s var(--out)}
+.hd-days .pill{position:absolute;left:4px;top:4px;height:34px;border-radius:8px;background:linear-gradient(135deg,#ee0033,#f56685);box-shadow:0 4px 10px -4px rgba(238,0,51,.55);transition:transform .45s cubic-bezier(.3,1.3,.5,1),width .45s cubic-bezier(.3,1.3,.5,1)}
 .hd-days button{position:relative;height:34px;border-radius:8px;font-size:14px;line-height:18px;font-weight:500;color:var(--sub);transition:color .2s}
 .hd-days button.on{color:#fff;font-weight:700}
 .hd-times{padding:16px 12px;display:flex;flex-direction:column;gap:12px}
-.hd-times.swap{animation:hdswap .22s ease-out}
+.hd-times.swap{animation:hdswap .3s ease-out}
 @keyframes hdswap{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
 .hd-row{display:flex;align-items:center;gap:8px;min-height:22px}
 .hd-row .t{width:96px;flex:none;font-size:14px;line-height:18px;font-weight:500}
