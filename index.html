@@ -118,7 +118,7 @@ body.bare .caption{font-size:0;white-space:nowrap}body.bare .caption b{display:n
 .balls span.pop{animation:pop .45s var(--spring)}
 
 /* ---------- white sheet ---------- */
-.sheet{margin-top:31px;background:#fff;border-radius:24px 24px 0 0;padding:24px 16px 150px;display:flex;flex-direction:column;gap:32px}
+.sheet{margin-top:40px;background:#fff;border-radius:24px 24px 0 0;padding:24px 16px 150px;display:flex;flex-direction:column;gap:40px}
 .sec h3{font-size:18px;line-height:22px;font-weight:700}
 .games{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px;row-gap:12px}
 .game{position:relative;height:56px;display:grid;place-items:center;border-radius:12px;transition:transform .15s,background .15s}
@@ -139,7 +139,8 @@ body.bare .caption{font-size:0;white-space:nowrap}body.bare .caption b{display:n
 .qa .ans>div{overflow:hidden}
 .qa .ans p{padding:0 12px 12px;font-size:12px;line-height:16px;color:var(--sub)}
 .cross{display:flex;gap:8px;margin-top:12px}
-.xcard{flex:1;display:flex;align-items:center;gap:8px;border:1px solid var(--bd);border-radius:12px;padding:13px 8px 13px 8px;min-height:64px;font-size:12px;line-height:14px;transition:transform .15s}
+.sec.xs h3{font-size:16px;line-height:20px}
+.xcard{flex:1;display:flex;align-items:center;gap:8px;border:1px solid var(--bd);border-radius:12px;padding:13px 8px 13px 8px;min-height:64px;font-size:12px;line-height:14px;font-weight:500;transition:transform .15s}
 .xcard:active{transform:scale(.97)}
 .xcard .ic{flex:0 0 36px;width:36px;height:36px;border-radius:50%;object-fit:contain}
 .xcard span{flex:1;text-align:left}
@@ -329,7 +330,7 @@ body.bare .caption{font-size:0;white-space:nowrap}body.bare .caption b{display:n
 .dk-cond>button{width:100%;display:flex;align-items:center;gap:12px;padding:18px 16px;text-align:left}
 .dk-cond>button span{flex:1}
 .dk-cond b{display:block;font-size:14px;line-height:18px}
-.dk-cond small{display:block;margin-top:4px;font-size:12px;line-height:14px;color:var(--subl)}
+.dk-cond small{display:block;margin-top:4px;font-size:12px;line-height:14px;color:var(--red)}
 .dk-cond .chev{transition:transform .3s var(--out)}
 .dk-cond.open .chev{transform:rotate(180deg)}
 .dk-cond .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s var(--out)}
@@ -492,7 +493,7 @@ body.bare .caption{font-size:0;white-space:nowrap}body.bare .caption b{display:n
 
         <button class="promo rv" data-toast="Mở khuyến mãi Gửi tiết kiệm MBV"><img src="assets/promo-mbv.jpg" alt="Viettel Money x MBV: Gửi tiết kiệm MBV, lãi suất lên tới 8,61%/năm"></button>
 
-        <div class="sec rv">
+        <div class="sec xs rv">
           <h3>Trải nghiệm thêm xổ số khác trên Viettel Money</h3>
           <div class="cross">
             <button class="xcard" data-toast="Mở Xổ số kiến thiết, Keno (Vicon)"><img class="ic" src="assets/logo-vicon.png" alt=""><span>Xổ số kiến thiết, Keno</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="m6 3.5 4.5 4.5L6 12.5" stroke="#7a7a7a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
