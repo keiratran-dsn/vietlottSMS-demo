@@ -289,6 +289,7 @@ body.bare .caption{font-size:0;white-space:nowrap}body.bare .caption b{display:n
 .pg-sec>h3 img{width:32px;height:32px}
 .pg-sec.note{gap:16px}
 .pg-in{padding:0 16px;display:flex;flex-direction:column;gap:20px}
+.pg-in.steps{padding-left:32px}
 .pg-in>p{font-size:14px;line-height:18px;color:var(--subl);text-align:justify}
 .pg-step{display:flex;gap:12px}
 .pg-step .ax{flex:none;width:24px;display:flex;flex-direction:column;align-items:center;gap:4px;padding-bottom:4px}
@@ -723,7 +724,7 @@ body.bare .caption{font-size:0;white-space:nowrap}body.bare .caption b{display:n
           <div class="pg-irow"><img src="assets/icons/ic_lich_quay_thuong.svg" alt=""><div><b>Thời gian quay thưởng</b><strong>${d.time[0]}</strong><small>${d.time[1]}</small></div></div><hr>
           <div class="pg-irow"><img src="assets/icons/ic_quan_ly_han_muc.svg" alt=""><div><b>Giới hạn mua</b><strong>${d.limit[0]}</strong><small>${d.limit[1]}</small></div></div>
         </div></section>
-      <section class="pg-sec"><h3><img src="assets/icons/ic_cach_choi.svg" alt="">Cách chơi</h3><div class="pg-in"><div>${d.steps.map(([t, p], i) => `<div class="pg-step"><div class="ax"><span class="n">${i + 1}</span><i class="ln"></i></div><div class="bd"><b>${t}</b><p>${p}</p></div></div>`).join('')}</div></div></section>
+      <section class="pg-sec"><h3><img src="assets/icons/ic_cach_choi.svg" alt="">Cách chơi</h3><div class="pg-in steps"><div>${d.steps.map(([t, p], i) => `<div class="pg-step"><div class="ax"><span class="n">${i + 1}</span><i class="ln"></i></div><div class="bd"><b>${t}</b><p>${p}</p></div></div>`).join('')}</div></div></section>
       <section class="pg-sec"><h3><img src="assets/icons/ic_co_cau_giai_thuong.svg" alt="">Cơ cấu giải thưởng</h3><div class="pg-in"><p>${d.pIntro}</p>
         <div class="pg-jp${d.jp.length === 1 ? ' one' : ''}">${d.jp.map(([a, b, c]) => `<div><b>${a}</b><strong>${b}</strong><small>${c}</small></div>`).join('')}</div>
         <div class="pg-tb"><div class="h"><span>${(d.tbHead || ['Hạng giải'])[0]}</span><span>${(d.tbHead || [, 'Giá trị giải'])[1]}</span></div>${d.tb.map(([a, b, c]) => `<div class="r"><div class="l"><b>${a}</b>${b ? `<small>${b}</small>` : ''}</div><strong>${c}</strong></div>`).join('')}</div>
