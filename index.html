@@ -351,10 +351,10 @@ body.bare .caption{font-size:0;white-space:nowrap}body.bare .caption b{display:n
 .dk-st.done .c{background:#fef2f5;color:var(--red);box-shadow:inset 0 0 0 1.5px #fde5eb}
 .dk-st.done .tr i:last-child,.dk-st.on .tr i:first-child,.dk-st.done .tr i:first-child{background:#fde5eb}
 .dk-detail{display:flex;flex-direction:column;gap:20px}
-.dk-detail.swap{animation:hdswap .3s ease-out}
+.dk-hd.swap{animation:hdswap .3s ease-out}
 .dk-hd{display:flex;align-items:center;gap:8px;font-size:16px;line-height:20px;font-weight:700}
 .dk-hd em{font-style:normal;flex:none;padding:3px 8px;border-radius:100px;background:#fef2f5;color:var(--red);font-size:12px;line-height:14px}
-.dk-cards{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px;scroll-snap-type:x mandatory;scroll-padding:0 16px}
+.dk-cards{position:relative;display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px;scroll-snap-type:x mandatory;scroll-padding:0 16px}
 .dk-cards::-webkit-scrollbar{display:none}
 .dk-card{flex:none;width:240px;display:flex;flex-direction:column;gap:16px;scroll-snap-align:start}
 .dk-cap{display:flex;gap:8px;font-size:14px;line-height:18px;min-height:36px}
@@ -827,12 +827,23 @@ body.bare .caption{font-size:0;white-space:nowrap}body.bare .caption b{display:n
   const dk = $('#dk'), dkSc = $('#dkScroll'), dkTop = $('#dkTop'), dkSteps = $('#dkSteps'), dkDetail = $('#dkDetail');
   const stEls = DK.map((d, i) => { const b = document.createElement('button'); b.className = 'dk-st'; b.setAttribute('role', 'tab');
     b.innerHTML = `<span class="tr"><i></i><span class="c">${i + 1}</span><i></i></span>${d.lb}`; b.addEventListener('click', () => pickStep(i, true)); dkSteps.appendChild(b); return b; });
-  const pickStep = (i, anim) => { stEls.forEach((b, k) => { b.classList.toggle('on', k === i); b.classList.toggle('done', k < i); b.setAttribute('aria-selected', k === i); });
-    const d = DK[i];
-    dkDetail.innerHTML = `<div class="dk-hd"><em>Bước ${i + 1}</em>${d.t}</div><div class="dk-cards">${d.cards.map(([c, img], k) => `<div class="dk-card"><div class="dk-cap"><b>${i + 1}.${k + 1}</b><span>${c}</span></div>${img}</div>`).join('')}</div>`;
-    if (anim && !RM) { dkDetail.classList.remove('swap'); void dkDetail.offsetWidth; dkDetail.classList.add('swap'); } };
+  /* tất cả ảnh của 4 bước nằm trên một dải cuộn liền; vuốt hết bước này là sang bước kế tiếp */
+  dkDetail.innerHTML = `<div class="dk-hd"><em id="dkNo">Bước 1</em><span id="dkTitle">${DK[0].t}</span></div><div class="dk-cards" id="dkCards">${DK.map((d, i) => d.cards.map(([c, img], k) => `<div class="dk-card" data-step="${i}"><div class="dk-cap"><b>${i + 1}.${k + 1}</b><span>${c}</span></div>${img}</div>`).join('')).join('')}</div>`;
+  const dkCards = $('#dkCards'), cardEls = $$('.dk-card', dkCards), dkHd = $('.dk-hd', dkDetail);
+  let curStep = -1;
+  const setStep = (i, anim) => { if (i === curStep) return; curStep = i;
+    stEls.forEach((b, k) => { b.classList.toggle('on', k === i); b.classList.toggle('done', k < i); b.setAttribute('aria-selected', k === i); });
+    $('#dkNo').textContent = 'Bước ' + (i + 1); $('#dkTitle').textContent = DK[i].t;
+    if (anim && !RM) { dkHd.classList.remove('swap'); void dkHd.offsetWidth; dkHd.classList.add('swap'); } };
+  const stepAt = () => { const x = dkCards.scrollLeft, max = dkCards.scrollWidth - dkCards.clientWidth;
+    if (x >= max - 4) return +cardEls[cardEls.length - 1].dataset.step;
+    let best = 0, bd = 1e9; cardEls.forEach((c, k) => { const d = Math.abs(c.offsetLeft - 16 - x); if (d < bd) { bd = d; best = k; } });
+    return +cardEls[best].dataset.step; };
+  let raf = 0; dkCards.addEventListener('scroll', () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; setStep(stepAt(), true); }); }, { passive: true });
+  const pickStep = (i, anim) => { const first = cardEls.find(c => +c.dataset.step === i);
+    dkCards.scrollTo({ left: first.offsetLeft - 16, behavior: anim && !RM ? 'smooth' : 'auto' }); setStep(i, anim); };
   const cond = $('#dkCond'); $('button', cond).addEventListener('click', () => { const o = cond.classList.toggle('open'); $('button', cond).setAttribute('aria-expanded', o); });
-  const openDK = () => { pickStep(0, false); cond.classList.remove('open'); dkSc.scrollTop = 0; dkTop.classList.remove('solid'); dk.classList.add('open'); dk.setAttribute('aria-hidden', 'false'); hd.classList.add('under'); };
+  const openDK = () => { curStep = -1; pickStep(0, false); cond.classList.remove('open'); dkSc.scrollTop = 0; dkTop.classList.remove('solid'); dk.classList.add('open'); dk.setAttribute('aria-hidden', 'false'); hd.classList.add('under'); };
   const closeDK = () => { dk.classList.remove('open'); dk.setAttribute('aria-hidden', 'true'); hd.classList.remove('under'); };
   $('#openDK').addEventListener('click', openDK); $('#dkBack').addEventListener('click', closeDK);
   dkSc.addEventListener('scroll', () => dkTop.classList.toggle('solid', dkSc.scrollTop > 4), { passive: true });
