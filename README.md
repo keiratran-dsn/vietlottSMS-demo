@@ -20,3 +20,10 @@ Chạy: mở `index.html`, không cần build.
 - Cẩm nang › "Hướng dẫn đăng ký tài khoản dự thưởng Vietlott SMS" mở màn Hướng dẫn đăng ký (HD-03 · Figma 10326:14309): thẻ Điều kiện đăng ký mở/thu gọn (nội dung từ HD-03b), thanh 4 bước bấm được; ảnh hướng dẫn của cả 4 bước nằm trên một dải cuộn ngang liền, vuốt hết bước này sang thẳng bước sau và thanh bước tự chuyển theo. Bước 1–2 theo Figma; bước 3–4 chưa có trong Figma nên dùng chữ tạm và ô "ảnh đang cập nhật".
 - Hai mục Cẩm nang còn lại hiện thông báo (chưa có màn chi tiết).
 - Câu hỏi thường gặp đã chuyển từ Home sang cuối màn này (accordion bấm để mở/đóng).
+
+## Kênh tiện ích (Figma 10403:47400)
+- 5 ô mở màn điều hướng tương ứng, trượt vào từ phải; Esc hoặc nút đóng/quay lại để về Home. Màn là ảnh tĩnh xuất từ Figma, phủ vùng bấm trong suốt.
+- Tài khoản, Lịch sử mua, Kết quả xổ số: webview Vietlott SMS. Nút ✕ về Home; tab dưới Kết quả / Lịch sử / Cá nhân chuyển qua lại giữa 3 màn, Trang chủ về Home; "Mua vé ngay" về Home.
+- Quản lý hạn mức: màn "Thông tin liên kết" của Viettel Money, mũi tên quay lại.
+- CSKH: "Trung tâm hỗ trợ"; câu "Hướng dẫn đăng ký tài khoản dự thưởng…" mở màn HD-03; các câu khác và "Trò chuyện ngay" hiện thông báo.
+- Hướng dẫn chơi: mở Trung tâm hướng dẫn (HD-01) như trước.

@@ -262,6 +262,14 @@ body.bare .caption{font-size:0;white-space:nowrap}body.bare .caption b{display:n
 .pg.open{transform:none;visibility:visible;transition:transform .42s var(--out)}
 .hd{transition:transform .42s var(--out),visibility 0s .42s}
 .hd.open.under{transform:translateX(-28%)}
+.phone.ti-on .scroller{transform:translateX(-28%);transition:transform .42s var(--out)}
+.ti .ti-scroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;background:#fff}
+.ti .ti-img{position:relative;width:100%;aspect-ratio:750/1624;background:#fff center top/100% auto no-repeat}
+.ti .ti-hit{position:absolute;border-radius:12px;-webkit-tap-highlight-color:transparent;transition:background .15s}
+.ti .ti-hit:active{background:rgba(0,0,0,.06)}
+.ti .ti-hit:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.ti.open.under{transform:translateX(-28%)}
+
 .pg-scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;overscroll-behavior:contain}
 .pg-scroll::-webkit-scrollbar{display:none}
 .pg-top{position:absolute;left:0;right:0;top:0;z-index:5;background:#fff;color:var(--txt);transition:box-shadow .25s}
@@ -482,12 +490,12 @@ body.bare .caption{font-size:0;white-space:nowrap}body.bare .caption b{display:n
         <div class="sec rv">
           <h3>Kênh tiện ích</h3>
           <div class="utils">
-            <button class="util" data-toast="Mở Tài khoản"><img src="assets/icons/ic_tai_khoan.svg" alt="">Tài khoản</button>
-            <button class="util" data-toast="Mở Lịch sử mua"><img src="assets/icons/ic_lich_su_mua_ve.svg" alt="">Lịch sử mua</button>
-            <button class="util" data-toast="Mở Quản lý hạn mức"><img src="assets/icons/ic_quan_ly_han_muc.svg" alt="">Quản lý hạn mức</button>
-            <button class="util" data-toast="Mở Kết quả xổ số"><img src="assets/icons/ic_ket_qua_xo_so.svg" alt="">Kết quả xổ số</button>
+            <button class="util" data-ti="tk"><img src="assets/icons/ic_tai_khoan.svg" alt="">Tài khoản</button>
+            <button class="util" data-ti="ls"><img src="assets/icons/ic_lich_su_mua_ve.svg" alt="">Lịch sử mua</button>
+            <button class="util" data-ti="hm"><img src="assets/icons/ic_quan_ly_han_muc.svg" alt="">Quản lý hạn mức</button>
+            <button class="util" data-ti="kq"><img src="assets/icons/ic_ket_qua_xo_so.svg" alt="">Kết quả xổ số</button>
             <button class="util" id="utilGuide"><img src="assets/icons/ic_huong_dan_choi.svg" alt="">Hướng dẫn chơi</button>
-            <button class="util" data-toast="Gọi CSKH"><img src="assets/icons/ic_cham_soc_khach_hang.svg" alt="">CSKH</button>
+            <button class="util" data-ti="cs"><img src="assets/icons/ic_cham_soc_khach_hang.svg" alt="">CSKH</button>
           </div>
         </div>
 
@@ -582,6 +590,10 @@ body.bare .caption{font-size:0;white-space:nowrap}body.bare .caption b{display:n
         <h1>Trung tâm hướng dẫn</h1>
       </div>
     </div>
+  </section>
+
+  <section class="pg ti" id="ti" aria-hidden="true">
+    <div class="ti-scroll" id="tiScroll"><div class="ti-img" id="tiImg"></div></div>
   </section>
 
   <section class="pg" id="pg" aria-label="Hướng dẫn chơi Vietlott" aria-hidden="true">
@@ -710,7 +722,7 @@ body.bare .caption{font-size:0;white-space:nowrap}body.bare .caption b{display:n
   const openHD = () => { hd.classList.add('open'); hd.setAttribute('aria-hidden', 'false'); phone.classList.add('hd-on'); hdSc.scrollTop = 0; hdTop.classList.remove('solid'); setTimeout(() => $('#hdBack').focus({ preventScroll: true }), 450); };
   const closeHD = () => { hd.classList.remove('open'); hd.setAttribute('aria-hidden', 'true'); phone.classList.remove('hd-on'); };
   $('#hdBack').addEventListener('click', closeHD);
-  addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (dk.classList.contains('open')) closeDK(); else if (pg.classList.contains('open')) closePG(); else if (hd.classList.contains('open')) closeHD(); });
+  addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (dk.classList.contains('open')) closeDK(); else if (pg.classList.contains('open')) closePG(); else if (hd.classList.contains('open')) closeHD(); else if (ti.classList.contains('open')) closeTI(); });
   hdSc.addEventListener('scroll', () => hdTop.classList.toggle('solid', hdSc.scrollTop > 12), { passive: true });
   $$('.hd-clock').forEach(c => { const t = () => { const d = new Date(); c.textContent = d.getHours() + ':' + pad(d.getMinutes()); }; t(); setInterval(t, 15000); });
   /* lịch quay: Bingo18 & Lotto 5/35 hằng ngày; 18:00 Power + Max 3D Pro (T3-5-7), Mega (T4-6-CN), Max 3D/3D+ (T2-4-6) */
@@ -845,9 +857,43 @@ body.bare .caption{font-size:0;white-space:nowrap}body.bare .caption b{display:n
     dkCards.scrollTo({ left: first.offsetLeft - 16, behavior: anim && !RM ? 'smooth' : 'auto' }); setStep(i, anim); };
   const cond = $('#dkCond'); $('button', cond).addEventListener('click', () => { const o = cond.classList.toggle('open'); $('button', cond).setAttribute('aria-expanded', o); });
   const openDK = () => { curStep = -1; pickStep(0, false); cond.classList.remove('open'); dkSc.scrollTop = 0; dkTop.classList.remove('solid'); dk.classList.add('open'); dk.setAttribute('aria-hidden', 'false'); hd.classList.add('under'); };
-  const closeDK = () => { dk.classList.remove('open'); dk.setAttribute('aria-hidden', 'true'); hd.classList.remove('under'); };
+  const closeDK = () => { dk.classList.remove('open'); dk.setAttribute('aria-hidden', 'true'); hd.classList.remove('under'); ti.classList.remove('under'); };
   $('#openDK').addEventListener('click', openDK); $('#dkBack').addEventListener('click', closeDK);
   dkSc.addEventListener('scroll', () => dkTop.classList.toggle('solid', dkSc.scrollTop > 4), { passive: true });
+
+  /* ---------- Kênh tiện ích: màn điều hướng (ảnh tĩnh từ Figma + vùng bấm) ---------- */
+  const ti = $('#ti'), tiImg = $('#tiImg'), tiSc = $('#tiScroll');
+  const PX = (l, t, w, h) => [l / 3.75, t / 8.12, w / 3.75, h / 8.12];
+  const WV_TOP = [[...PX(322, 46, 40, 36), 'close', 'Đóng'], [...PX(284, 46, 38, 36), 'toast:Tuỳ chọn mini app', 'Tuỳ chọn']];
+  const WV_TAB = [['kq', 'Kết quả'], ['ls', 'Lịch sử'], ['home', 'Trang chủ'], ['ut', 'Tiện ích'], ['tk', 'Cá nhân']]
+    .map(([k, n], i) => [20 * i, 742 / 8.12, 20, 54 / 8.12, k === 'home' ? 'close' : k === 'ut' ? 'toast:Mở tab Tiện ích' : 'go:' + k, n]);
+  const TI = {
+    tk: { title: 'Tài khoản', img: 'ti-tai-khoan.jpg', hits: [...WV_TOP, ...WV_TAB,
+      ...['Thông tin cá nhân', 'Tài khoản nhận thưởng', 'Tài khoản hoàn tiền', 'Nơi đăng ký tham gia dự thưởng', 'Cài đặt', 'Trợ giúp', 'Đăng xuất']
+        .map((n, i) => [...PX(7, [249, 290, 331, 371, 423, 474, 525][i], 361, i < 4 ? 40 : 41), 'toast:Mở ' + n, n])] },
+    ls: { title: 'Lịch sử mua', img: 'ti-lich-su.jpg', hits: [...WV_TOP, ...WV_TAB, [...PX(94, 604, 187, 34), 'close', 'Mua vé ngay'],
+      [...PX(10, 255, 151, 29), 'toast:Chọn khoảng thời gian', 'Khoảng thời gian']] },
+    kq: { title: 'Kết quả xổ số', img: 'ti-ket-qua.jpg', hits: [...WV_TOP, ...WV_TAB,
+      ...[216, 323, 441, 557, 673].map((y, i) => [...PX(280, y, 90, 24), 'toast:Xem chi tiết kết quả ' + ['Lotto 5/35', 'Bingo18', 'Power 6/55', 'Max 3D Pro', 'Mega 6/45'][i], 'Xem thêm'])] },
+    hm: { title: 'Quản lý hạn mức', img: 'ti-han-muc.jpg', hits: [[...PX(6, 50, 40, 40), 'close', 'Quay lại'],
+      [...PX(15, 302, 345, 78), 'toast:Mở chỉnh sửa hạn mức', 'Hạn mức']] },
+    cs: { title: 'Trung tâm hỗ trợ', img: 'ti-ho-tro.jpg', hits: [[...PX(4, 40, 40, 40), 'close', 'Quay lại'],
+      [...PX(15, 94, 345, 37), 'toast:Tìm kiếm câu hỏi', 'Tìm kiếm'],
+      ...[[183, 42], [225, 58], [283, 58], [341, 41]].map(([y, h], i) => [...PX(0, y, 375, h), 'toast:Mở câu trả lời', ['Mua vé có mất phí không?', 'Mua nhiều sản phẩm cùng lúc?', 'Tiền thưởng trả về đâu?', 'Chưa nhận SMS xác nhận?'][i]]),
+      [...PX(0, 382, 375, 63), 'dk', 'Hướng dẫn đăng ký tài khoản dự thưởng'],
+      [...PX(126, 540, 136, 30), 'toast:Mở chat với tư vấn viên', 'Trò chuyện ngay']] }
+  };
+  Object.values(TI).forEach(v => { const im = new Image(); im.src = 'assets/' + v.img; });
+  const showTI = k => { const v = TI[k]; ti.setAttribute('aria-label', v.title); tiImg.style.backgroundImage = `url(assets/${v.img})`; tiImg.innerHTML = '';
+    v.hits.forEach(([l, t, w, h, act, name]) => { const b = document.createElement('button'); b.className = 'ti-hit'; b.setAttribute('aria-label', name);
+      b.style.cssText = `left:${l}%;top:${t}%;width:${w}%;height:${h}%`;
+      b.addEventListener('click', () => { if (act === 'close') closeTI(); else if (act === 'dk') { ti.classList.add('under'); openDK(); }
+        else if (act.startsWith('go:')) showTI(act.slice(3)); else say(act.slice(6) + ' (prototype)'); });
+      tiImg.appendChild(b); });
+    tiSc.scrollTop = 0; };
+  const openTI = k => { showTI(k); ti.classList.add('open'); ti.setAttribute('aria-hidden', 'false'); phone.classList.add('ti-on'); };
+  const closeTI = () => { ti.classList.remove('open', 'under'); ti.setAttribute('aria-hidden', 'true'); phone.classList.remove('ti-on'); };
+  $$('[data-ti]').forEach(b => b.addEventListener('click', () => openTI(b.dataset.ti)));
   const openGuide = () => { initDays(); openHD(); };
   $('#utilGuide').addEventListener('click', openGuide);
   $('#mascot').addEventListener('click', openGuide);
